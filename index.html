@@ -7,945 +7,152 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-code: #0f172a;
-      --text-code: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-soft: #64748b;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --primary-soft: #e0f2fe;
-      --open-bg: #fee2e2;
-      --open-text: #b91c1c;
-      --open-border: #fecaca;
-      --esc-bg: #ffedd5;
-      --esc-text: #c2410c;
-      --esc-border: #fed7aa;
-      --res-bg: #dcfce7;
-      --res-text: #15803d;
-      --res-border: #bbf7d0;
-      --war-bg: #ccfbf1;
-      --war-text: #0f766e;
-      --war-border: #99f6e4;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
-      --radius: 12px;
+      --bg-page: #f1f5f9; --bg-card: #ffffff; --bg-subtle: #f8fafc; --bg-code: #0f172a; --text-code: #e2e8f0;
+      --text-main: #0f172a; --text-muted: #475569; --text-soft: #64748b; --border: #e2e8f0; --border-strong: #cbd5e1;
+      --primary: #0284c7; --primary-hover: #0369a1; --primary-soft: #e0f2fe;
+      --open-bg: #fee2e2; --open-text: #b91c1c; --open-border: #fecaca;
+      --esc-bg: #ffedd5; --esc-text: #c2410c; --esc-border: #fed7aa;
+      --res-bg: #dcfce7; --res-text: #15803d; --res-border: #bbf7d0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05); --radius: 12px;
     }
-
     [data-theme="dark"] {
-      --bg-page: #0b1120;
-      --bg-card: #131c31;
-      --bg-subtle: #19243d;
-      --bg-code: #070b14;
-      --text-code: #e2e8f0;
-      --text-main: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-soft: #94a3b8;
-      --border: #1e293b;
-      --border-strong: #334155;
-      --primary: #38bdf8;
-      --primary-hover: #0ea5e9;
-      --primary-soft: rgba(56, 189, 248, 0.14);
-      --open-bg: rgba(239, 68, 68, 0.16);
-      --open-text: #fca5a5;
-      --open-border: rgba(239, 68, 68, 0.35);
-      --esc-bg: rgba(249, 115, 22, 0.16);
-      --esc-text: #fdba74;
-      --esc-border: rgba(249, 115, 22, 0.35);
-      --res-bg: rgba(34, 197, 94, 0.16);
-      --res-text: #86efac;
-      --res-border: rgba(34, 197, 94, 0.35);
-      --war-bg: rgba(20, 184, 166, 0.18);
-      --war-text: #5eead4;
-      --war-border: rgba(20, 184, 166, 0.38);
+      --bg-page: #0b1120; --bg-card: #131c31; --bg-subtle: #19243d; --bg-code: #070b14; --text-code: #e2e8f0;
+      --text-main: #f1f5f9; --text-muted: #cbd5e1; --text-soft: #94a3b8; --border: #1e293b; --border-strong: #334155;
+      --primary: #38bdf8; --primary-hover: #0ea5e9; --primary-soft: rgba(56, 189, 248, 0.14);
+      --open-bg: rgba(239, 68, 68, 0.16); --open-text: #fca5a5; --open-border: rgba(239, 68, 68, 0.35);
+      --esc-bg: rgba(249, 115, 22, 0.16); --esc-text: #fdba74; --esc-border: rgba(249, 115, 22, 0.35);
+      --res-bg: rgba(34, 197, 94, 0.16); --res-text: #86efac; --res-border: rgba(34, 197, 94, 0.35);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
+      background-color: var(--bg-page); color: var(--text-main); line-height: 1.5;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-
     .topbar {
-      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
-      color: #ffffff;
-      padding: 16px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #ffffff; padding: 16px 24px;
+      position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
     }
-
-    .topbar-inner {
-      max-width: 1380px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .topbar-inner { max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.5px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, 0.15);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;
+      letter-spacing: 0.5px; border: 1px solid rgba(255, 255, 255, 0.25);
     }
-
-    .brand h1 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand p {
-      font-size: 12px;
-      color: #bae6fd;
-    }
-
+    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { font-size: 12px; color: #bae6fd; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .theme-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .theme-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .container {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 20px 24px 60px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--primary);
-    }
-
-    .stat-card.active {
-      border: 2px solid var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .stat-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-soft);
-      margin-bottom: 3px;
-    }
-
-    .stat-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.15;
-    }
-
-    .stat-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .stat-badge {
-      padding: 5px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .nav-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .nav-top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--primary);
-      color: var(--text-main);
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .tab-count {
-      background: rgba(15, 23, 42, 0.12);
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-    }
-
-    .tab-btn.active .tab-count {
-      background: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-    }
-
-    .gen-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .gen-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px 60px; }
+    .gen-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: start; }
+    @media (max-width: 960px) { .gen-grid { grid-template-columns: 1fr; } }
+    .panel-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
     .panel-header {
-      padding: 14px 18px;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 14px 18px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    .panel-header h2 {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .panel-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--text-soft);
-      margin-bottom: 6px;
-    }
-
-    .status-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .panel-header h2 { font-size: 15px; font-weight: 700; }
+    .panel-body { padding: 18px; display: flex; flex-direction: column; gap: 15px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-soft); margin-bottom: 6px; }
+    .status-switcher { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .status-option {
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
+      border: 1.5px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-muted);
+      padding: 10px 12px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.15s ease;
     }
-
-    .status-option:hover {
-      border-color: var(--primary);
-    }
-
-    .status-option.active-OPEN {
-      background: var(--open-bg);
-      color: var(--open-text);
-      border-color: #ef4444;
-    }
-
-    .status-option.active-ESCALATED {
-      background: var(--esc-bg);
-      color: var(--esc-text);
-      border-color: #f97316;
-    }
-
-    .status-option.active-RESOLVED {
-      background: var(--res-bg);
-      color: var(--res-text);
-      border-color: #22c55e;
-    }
-
+    .status-option:hover { border-color: var(--primary); }
+    .status-option.active-OPEN { background: var(--open-bg); color: var(--open-text); border-color: #ef4444; }
+    .status-option.active-ESCALATED { background: var(--esc-bg); color: var(--esc-text); border-color: #f97316; }
+    .status-option.active-RESOLVED { background: var(--res-bg); color: var(--res-text); border-color: #22c55e; }
     .dropzone {
-      border: 2px dashed var(--primary);
-      background: var(--primary-soft);
-      border-radius: 12px;
-      padding: 26px 18px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      position: relative;
+      border: 2px dashed var(--primary); background: var(--primary-soft); border-radius: 12px; padding: 26px 18px;
+      text-align: center; cursor: pointer; transition: all 0.18s ease; position: relative;
     }
-
-    .dropzone:hover,
-    .dropzone.dragover {
-      background: rgba(2, 132, 199, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .dropzone-icon {
-      font-size: 34px;
-      margin-bottom: 8px;
-    }
-
-    .dropzone-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .dropzone-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
+    .dropzone:hover, .dropzone.dragover { background: rgba(2, 132, 199, 0.18); transform: translateY(-1px); }
+    .dropzone-icon { font-size: 34px; margin-bottom: 8px; }
+    .dropzone-title { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+    .dropzone-sub { font-size: 12.5px; color: var(--text-muted); }
     .kbd-badge {
-      display: inline-block;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      padding: 1px 6px;
-      font-family: monospace;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-main);
+      display: inline-block; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 5px;
+      padding: 1px 6px; font-family: monospace; font-size: 11.5px; font-weight: 700; color: var(--text-main);
     }
-
-    .preview-box {
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      background: var(--bg-subtle);
-      overflow: hidden;
-    }
-
+    .preview-box { border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-subtle); overflow: hidden; }
     .preview-toolbar {
-      padding: 8px 12px;
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 8px 12px; background: var(--bg-card); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600;
     }
-
-    .preview-img-wrap {
-      padding: 10px;
-      text-align: center;
-      max-height: 240px;
-      overflow: auto;
-      background: #ffffff;
+    .preview-img-wrap { padding: 10px; text-align: center; max-height: 240px; overflow: auto; background: #ffffff; }
+    .preview-img-wrap img { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+    .ocr-progress { background: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: 9px; padding: 12px 14px; }
+    .progress-header { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+    .progress-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.2s ease; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 540px) { .form-row-2 { grid-template-columns: 1fr; } }
+    .input-ctrl, .select-ctrl {
+      width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--bg-subtle); color: var(--text-main); font-size: 13.5px; outline: none;
     }
-
-    .preview-img-wrap img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-    }
-
-    .ocr-progress {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
-      padding: 12px 14px;
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--primary);
-    }
-
-    .progress-track {
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.2s ease;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 540px) {
-      .form-row-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .input-ctrl,
-    .select-ctrl {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .input-ctrl:focus,
-    .select-ctrl:focus {
-      border-color: var(--primary);
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .toggle-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    details.ocr-details {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg-subtle);
-      padding: 8px 12px;
-    }
-
-    details.ocr-details summary {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-      cursor: pointer;
-      user-select: none;
-    }
-
+    .input-ctrl:focus, .select-ctrl:focus { border-color: var(--primary); }
+    .toggle-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+    .toggle-row input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+    details.ocr-details { border: 1px solid var(--border); border-radius: 8px; background: var(--bg-subtle); padding: 8px 12px; }
+    details.ocr-details summary { font-size: 12px; font-weight: 700; color: var(--text-soft); cursor: pointer; user-select: none; }
     .raw-textarea {
-      width: 100%;
-      min-height: 130px;
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.45;
-      resize: vertical;
-      outline: none;
-      tab-size: 4;
+      width: 100%; min-height: 130px; margin-top: 8px; padding: 10px 12px; border-radius: 7px;
+      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-main);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; line-height: 1.45;
+      resize: vertical; outline: none; tab-size: 4;
     }
-
-    .subject-box {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-
+    .subject-box { display: flex; gap: 8px; align-items: stretch; }
     .subject-input {
-      flex: 1;
-      padding: 10px 13px;
-      border-radius: 8px;
-      border: 1.5px solid var(--primary);
-      background: var(--primary-soft);
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 13.5px;
-      outline: none;
+      flex: 1; padding: 10px 13px; border-radius: 8px; border: 1.5px solid var(--primary);
+      background: var(--primary-soft); color: var(--text-main); font-weight: 700; font-size: 13.5px; outline: none;
     }
-
     .output-textarea {
-      width: 100%;
-      min-height: 310px;
-      background: var(--bg-code);
-      color: var(--text-code);
-      padding: 14px;
-      border-radius: 9px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.55;
-      border: 1px solid #1e293b;
-      resize: vertical;
-      outline: none;
-      tab-size: 4;
+      width: 100%; min-height: 310px; background: var(--bg-code); color: var(--text-code); padding: 14px; border-radius: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; line-height: 1.55;
+      border: 1px solid #1e293b; resize: vertical; outline: none; tab-size: 4;
     }
-
-    .detected-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1 1 280px;
-      max-width: 420px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 9px 36px 9px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .clear-search {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--text-soft);
-      cursor: pointer;
-      font-size: 16px;
-      display: none;
-    }
-
-    .category-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .category-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-      margin-right: 4px;
-    }
-
-    .cat-pill {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cat-pill.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .templates-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
-      gap: 18px;
-    }
-
-    @media (max-width: 640px) {
-      .templates-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .tpl-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .tpl-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-subtle);
-    }
-
-    .tpl-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .badge {
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-
-    .badge-OPEN {
-      background: var(--open-bg);
-      color: var(--open-text);
-      border: 1px solid var(--open-border);
-    }
-
-    .badge-ESCALATED {
-      background: var(--esc-bg);
-      color: var(--esc-text);
-      border: 1px solid var(--esc-border);
-    }
-
-    .badge-RESOLVED {
-      background: var(--res-bg);
-      color: var(--res-text);
-      border: 1px solid var(--res-border);
-    }
-
-    .badge-WARROOM {
-      background: var(--war-bg);
-      color: var(--war-text);
-      border: 1px solid var(--war-border);
-    }
-
-    .badge-cat {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .badge-src {
-      background: var(--bg-card);
-      color: var(--text-soft);
-      border: 1px solid var(--border);
-    }
-
-    .tpl-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .tpl-meta {
-      font-size: 12px;
-      color: var(--text-soft);
-      margin-top: 3px;
-    }
-
-    .tpl-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .detected-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge { padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; }
+    .badge-OPEN { background: var(--open-bg); color: var(--open-text); border: 1px solid var(--open-border); }
+    .badge-ESCALATED { background: var(--esc-bg); color: var(--esc-text); border: 1px solid var(--esc-border); }
+    .badge-RESOLVED { background: var(--res-bg); color: var(--res-text); border: 1px solid var(--res-border); }
+    .badge-cat { background: var(--primary-soft); color: var(--primary); }
     .btn {
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text-main);
-      padding: 6px 11px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--text-main); padding: 6px 11px;
+      border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease;
     }
-
-    .btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      color: #ffffff;
-    }
-
-    .tpl-note {
-      background: #fef9c3;
-      color: #854d0e;
-      padding: 8px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      border-bottom: 1px solid #fde047;
-    }
-
-    [data-theme="dark"] .tpl-note {
-      background: rgba(234, 179, 8, 0.15);
-      color: #fde047;
-      border-bottom-color: rgba(234, 179, 8, 0.3);
-    }
-
-    .tpl-body {
-      padding: 14px 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .tpl-pre {
-      background: var(--bg-code);
-      color: var(--text-code);
-      padding: 14px;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-x: auto;
-      tab-size: 4;
-      border: 1px solid #1e293b;
-      flex: 1;
-    }
-
-    .tpl-textarea {
-      width: 100%;
-      min-height: 240px;
-      background: var(--bg-code);
-      color: #f8fafc;
-      padding: 14px;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.55;
-      border: 2px solid var(--primary);
-      resize: vertical;
-      outline: none;
-      tab-size: 4;
-    }
-
-    .accounts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 20px;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    .data-table th,
-    .data-table td {
-      padding: 10px 16px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .data-table th {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-soft);
-      background: var(--bg-subtle);
-    }
-
-    .data-table tr:last-child td {
-      border-bottom: none;
-    }
-
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
+    .accounts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table th, .data-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .data-table th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-soft); background: var(--bg-subtle); }
+    .data-table tr:last-child td { border-bottom: none; }
     .mono-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: var(--bg-subtle);
+      border: 1px solid var(--border-strong); padding: 3px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
     }
-
-    .personnel-list {
-      padding: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    .personnel-list { padding: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
     .person-chip {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      background: var(--bg-subtle); border: 1px solid var(--border-strong); padding: 8px 14px; border-radius: 8px;
+      font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
     }
-
-    .empty-state {
-      text-align: center;
-      padding: 48px 20px;
-      background: var(--bg-card);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      color: var(--text-soft);
-    }
-
     .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      border: 1px solid #334155;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.25s ease;
-      z-index: 100;
+      position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #ffffff; padding: 12px 18px;
+      border-radius: 10px; font-size: 13.5px; font-weight: 600; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      border: 1px solid #334155; transform: translateY(100px); opacity: 0; transition: all 0.25s ease; z-index: 100;
     }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
+    .toast.show { transform: translateY(0); opacity: 1; }
   </style>
 </head>
 <body>
@@ -959,25 +166,13 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button class="theme-btn" id="accountsBtn" type="button" onclick="toggleAccountsView()">🔐 Akun &amp; Kredensial</button>
         <button class="theme-btn" id="themeToggle" type="button">🌓 Mode Gelap</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="stats-grid" id="statsGrid"></section>
-
-    <section class="nav-panel">
-      <div class="nav-top">
-        <div class="tabs" id="statusTabs"></div>
-        <div class="search-box" id="searchContainer" style="display:none;">
-          <input type="text" id="searchInput" placeholder="Cari template, server, channel, PIC, atau isi..." />
-          <button class="clear-search" id="clearSearch" title="Hapus pencarian">&times;</button>
-        </div>
-      </div>
-      <div class="category-bar" id="categoryBar" style="display:none;"></div>
-    </section>
-
     <section id="mainContent"></section>
   </main>
 
@@ -1006,21 +201,8 @@
         {"tool": "dynatrace", "username": "admin", "password": "P@ssw0rd123!"}
       ],
       additional_personnel: [
-        "Auli Stanza",
-        "Sigit Febrianto",
-        "L. Akrama",
-        "Ausha J.",
-        "Agung",
-        "Ade Jumanta",
-        "A. Baihaqi",
-        "Marcelino M.",
-        "Samuel S.",
-        "Jeremi Hesekiel",
-        "Rinaldy",
-        "Fahmi Hidayat",
-        "Hadi Angga",
-        "Eka Ari",
-        "Syahreza"
+        "Auli Stanza", "Sigit Febrianto", "L. Akrama", "Ausha J.", "Agung", "Ade Jumanta", "A. Baihaqi",
+        "Marcelino M.", "Samuel S.", "Jeremi Hesekiel", "Rinaldy", "Fahmi Hidayat", "Hadi Angga", "Eka Ari", "Syahreza"
       ],
       pic_list: [
         "Auli Stanza - Supervisor",
@@ -1038,79 +220,10 @@
         "Hadi Angga - ITCC Support",
         "Eka Ari - ITCC Support",
         "Syahreza - ITCC Support"
-      ],
-      templates: [
-        {"id": "open-1", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic2 - jssipp_menu", "target": "IT Specialist Support", "pic": "Eka - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] terpantau DOWN dengan rincian sebagai :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka  - ITCC Support"},
-        {"id": "open-2", "status": "OPEN", "source": "Eka 1.txt", "category": "Network", "title": "Network - 103 KCP Manokwari Esau Sesa", "target": "IT Specialist Support", "pic": "Eka - ITCC Support", "note": "", "content": "subjek : Pelaporan Network Monitoring 103 KCP Manokwari Esau Sesa\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan di 103 KCP Manokwari Esau Sesa pada Pukul 23:03:00 PM terpantau DOWN dengan rincian sebagai :\n103 KCP Manokwari Esau Sesa\nSDWAN 2 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 10:52:30 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:52:05 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:52:01 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:51:46 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:51:40 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka - ITCC Support"},
-        {"id": "open-3", "status": "OPEN", "source": "Eka 1.txt", "category": "URL Monitoring", "title": "URL Monitoring (App) - EPS Critical", "target": "IT Specialist Support", "pic": "Agung - ITCC Support", "note": "", "content": "Subject : Pelaporan URL Monitoring EPS\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nHealth of EPS is critical.\nRoot Cause :\n1. Response Time 127872 > 65000 ms (threshold).\n\nRegards,\nAgung - ITCC Support"},
-        {"id": "open-4", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-RPT-200.22 / 200.23", "target": "IT Specialist Support", "pic": "Agung - ITCC Support", "note": "Note : Server storage (DC- atau DRC-). Kalau masih bingung minta tolong tanya ke Leadernya atau SPV ya geng", "content": "Subject : Pelaporan Server Storage Health of DC-RPT-200.22  is critical.\n\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:48:23 PM terdapat alert pada Health of DC-RPT-200.22 is critical. dengan rincian:\n\nHealth of DC-RPT-200.23 is critical.\nRoot Cause :\n1. WLS_REPORTS is down\n\nRegards,\nAgung  - ITCC Support"},
-        {"id": "open-5", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Gamas Server & Storage DB AppMan - wslhk", "target": "IT Specialist Support", "pic": "Ausha - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 11:19:09 AM  Masih terjadi Gamas ( Gangguan Massal) pada wslhk  . dengan rincian:\n\t\nSULSELBAR\t0\t1\t100.00%\nWWW\t0\t6\t100.00%\nMANDIRI\t7\t4\t84.00%\nBCA\t0\t7\t69.00%\nBRIDISB\t0\t34\t63.00%\nCIMBNIAGA\t0\t2\t62.00%\nBSM\t2\t1\t57.00%\nFINNET\t6\t7\t46.00%\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAusha - ITCC Support Lead"},
-        {"id": "open-6", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DRC-ANTRIAN-75 (Disk Utilization)", "target": "IT Specialist Support", "pic": "Eka - ITCC Leader", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 5:54:16 PM terdapat alert pada Health of DRC-ANTRIAN-75 is critical. dengan rincian:\n\nHealth of DRC-ANTRIAN-75 is critical.\nRoot Cause :\n1. 172.28.100.75:DiskUtilization-/ --> Disk Utilization 86 > 85 % (threshold).\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nEka  - ITCC Leader"},
-        {"id": "open-7", "status": "OPEN", "source": "Eka 1.txt", "category": "Cloudera", "title": "Cloudera - HDFS Status Health Merah (NameNode)", "target": "IT Specialist Support", "pic": "Ade - ITCC Support", "note": "", "content": "Subjek : Pelaporan Server Storage HDFS Status Health Merah\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 4:35:46 PM terdapat alert pada HDFS_HA_NAMENODE_HEALTH has become bad dengan rincian:\n\nNameNode Health Bad\n1 Became Bad\nThe health test result for HDFS_HA_NAMENODE_HEALTH has become bad: NameNode summary: cldr-master01.bpjsketenagakerjaan.go.id (Availability: Active, Health: Bad), cldr-master02.bpjsketenagakerjaan.go.id (Availability: Standby, Health: Good). This health test reflects the health of the active NameNode.\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAde - ITCC Support"},
-        {"id": "open-8", "status": "OPEN", "source": "Eka 1.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Pengkinian Failure Rate 51.02%", "target": "IT Specialist Support", "pic": "Ikbal & Samuel - ITCC Support", "note": "", "content": "subject : Pelaporan Dynatrace JMO Pengkinian Failure Rate Overview 51.02%\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada 04:51 terdapat alert pada overview service (JMO-Pengkinian) dengan rincian:\nFailure Rate : 51.02%\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\n\nRegards,\nIkbal & Samuel - ITCC Support"},
-        {"id": "open-9", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic wslhk2 - Failure Count by Channel Source (WWW)", "target": "IT Specialist Support", "pic": "Agung - ITCC Support", "note": "", "content": "Subjek : Pelaporan Insiden Monitoring ITCC - [wslhk2] Failure Count by Channel Source (WWW)\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 19:51  [wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t2\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAgung  - ITCC Support"},
-        {"id": "open-10", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Gamas pada wslhk2 (Multi Channel)", "target": "IT Specialist Support", "pic": "Eka - ITCC Support", "note": "", "content": "Subjek : Pelaporan Insiden Monitoring ITCC - GAMAS pada wslhk2 \n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:51 Masih Terjadi GAMAS (Gangguan Massal) pada wslhk2 dengan rincian sebagai berikut : \nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t1\t4\t100.00%\nBRIDISB\t0\t17\t100.00%\nBSM\t4\t2\t100.00%\nFINNET\t0\t52\t100.00%\nJMO\t1\t1\t100.00%\nTOKOPEDIA\t0\t22\t100.00%\nWWW\t0\t7\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka  - ITCC Support"},
-        {"id": "open-11", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic itcc1&30 - jmo_facematch5% (94.00%)", "target": "IT Specialist Support", "pic": "Eka - ITCC Support", "note": "", "content": "Subjek : Pelaporan Elastic ITCCjmo_facematch5%  Baseline dengan persentase 94.00%\n\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 00:57 AM Aplikasi Elastic menunjukkan jmo_facematch5%\ndengan persentase 94.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka - ITCC Support"},
-        {"id": "open-12", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic BPU - Mandiri Payment Failure > 80%", "target": "IT Specialist Support", "pic": "Samuel - ITCC Support Lead", "note": "", "content": "Subjek : Elastic Mandiri Payment Failure melebihi 80 %\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:07 PM terjadi gagal pembayaran pada Bank Mandiri Melebihi 80% dalam waktu 30 menit.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSamuel - ITCC Support Lead"},
-        {"id": "open-13", "status": "OPEN", "source": "Eka 1.txt", "category": "Trend Vision", "title": "Trend Vision One - Executive Dashboard 56.7 (Medium Risk)", "target": "IT Specialist Support", "pic": "Samuel - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada 25/6/2025 18:34  terdapat alert pada layar Trend vision one dengan rincian:\n\nAngka pada Executive Dashboard 56.7 ( Medium Risk)\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\nSamuel - ITCC Support Lead"},
-        {"id": "esc-1", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "Elastic2 - jssipp_menu (Escalated)", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausha - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] masih terpantau Down dengan rincian sebagai berikut :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha  - ITCC Support"},
-        {"id": "esc-2", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Network", "title": "Network - X16 KCP Manggarai Barat Labuan Bajo", "target": "@ODD-NETWORK OPERATION", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-NETWORK OPERATION\n\nDapat kami infokan bahwa layanan di X16 KCP Manggarai Barat Labuan Bajo pada Pukul 9:35:28 AM terpantau DOWN dengan rincian sebagai \n\nX16 KCP Manggarai Barat Labuan Bajo\nSDWAN 2 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 9:33:29 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 9:32:18 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 9:31:43 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 9:31:33 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 9:31:28 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "esc-3", "status": "ESCALATED", "source": "Eka 2.txt", "category": "URL Monitoring", "title": "URL Monitoring (App) - DC-RPT-200.22 Critical", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausa - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 8:12:00 PM masih terdapat alert dengan rincian:\n\nHealth of DC-RPT-200.22 is critical.\nRoot Cause :\n1. AdminServer is down\n2. WLS_REPORTS is down\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusa - ITCC Support Lead"},
-        {"id": "esc-4", "status": "ESCALATED", "source": "Eka 2.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-RPT-200.23 Critical", "target": "@ODD-DC/DRC SYSTEM SERVER", "pic": "Ausa - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul 6:04:16 PM masih terdapat alert pada Health of DC-RPT-200.23 is critical. dengan rincian:\n\nHealth of DC-RPT-200.23 is critical.\nRoot Cause :\n1. WLS_REPORTS is down\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusa - ITCC Support Lead"},
-        {"id": "esc-5", "status": "ESCALATED", "source": "Eka 2.txt", "category": "AppMan / Server", "title": "Gamas Server & Storage DB AppMan (Multi Server & URL)", "target": "@ODD-DC/DRC SYSTEM SERVER", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul 7:44:09 AM  Masih terjadi Gamas ( Gangguan Massal) pada DB AppMan  . dengan rincian:\n\t\n\t  Health of DC-ECHANNEL-78 is critical\tDC-ECHANNEL-78\tLinux Linux\tNone\tNov 13, 2026 2:25 PM\n\t  Health of DC-ANTRIAN-74 is critical\tDC-ANTRIAN-74\tLinux Linux\tNone\tNov 13, 2026 1:26 PM\n\t  Resource PLKK is down\tPLKK\tUrlMonitor UrlMonitor\t\t\t\tNone\tNov 10, 2026 9:21 PM\n\t  Resource LAPAKASIK ONLINE is down\tLAPAKASIK ONLINE\tUrlMonitor UrlMonitor\tNone\tOct 23, 2026 11:12 PM\n\t  Resource ELEARNING is down\tELEARNING\tUrlMonitor UrlMonitor\tNone\tOct 23, 2026 10:57 PM\n\t  Health of DRC-WSAXIS-82 is critical\tDRC-WSAXIS-82\tLinux Linux\tNone\tOct 23, 2026 10:12 PM\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "esc-6", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Pengkinian Failure Rate 77.18%", "target": "@ODD-APPLICATION OPERATION", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 6:15 AM terdapat alert pada overview service (JMO-Pengkinian) pada 5 menit terakhir dengan rincian:\nFailure Rate Overview : 77.18%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
-        {"id": "esc-7", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "Elastic wslhk2 - Source WWW 100.00% (Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 07:50:23 PM Aplikasi Elastic menunjukkan WWW dengan persentase\n100.00% terpantau masih warna merah dengan rincian sebagai berikut:\n\n[wslhk2] Failure Count by Channel[wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t3\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "esc-8", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "Gamas Elastic wslhk2 (8 Channel)", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausha - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada pukul 00:51 Masih terjadi Gamas (Gangguan Massal) pada wslhk2 dengan rincian sebagai berikut :\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t0\t3\t100.00%\nBRIDISB\t1\t35\t100.00%\nFINNET\t27\t36\t100.00%\nJMO\t0\t1\t100.00%\nNAGARI\t1\t2\t100.00%\nTOKOPEDIA\t1\t24\t100.00%\nWWW\t0\t12\t100.00%\nWWWDISB\t0\t1\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha - ITCC Support"},
-        {"id": "esc-9", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "jmo_facematch 1% Baseline (235.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 20:09 PM Aplikasi Elastic masih menunjukkan jmo_facematch 5% Baseline dengan persentase 235.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "esc-10", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "email_otp_failure 10% Baseline (100.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 08:28 AM Aplikasi Elastic menunjukkan email_otp_failure 10% Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "esc-11", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "jmo_login 5% Baseline / sms_otp_failure(internal) 1% Baseline", "target": "@ODD-APPLICATION OPERATION", "pic": "Sigit - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 14:42 PM Aplikasi Elastic masih menunjukkan sms_otp_failure(internal) 1% Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSigit - ITCC Support Lead"},
-        {"id": "esc-12", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "sms_otp_failure (eksternal) 10% Baseline (100.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Marchel - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 1:31 AM Aplikasi Elastic menunjukkan  email_otp_failure 10%  Baseline Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nMarchel - ITCC Support Lead"},
-        {"id": "esc-13", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Cloudera", "title": "Cloudera HDFS - DataNode Healthy 90.00% (< 95% Threshold)", "target": "@ODD-DC/DRC SYSTEM SERVER", "pic": "Ade - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul 10:01 AM terdapat alert pada Cloudera HDFS dengan rincian:\n\nHealthy DataNode: 9. Concerning DataNode: 1. Total DataNode: 10. Percent healthy: 90.00%. Percent healthy or concerning: 100.00%. Warning threshold: 95.00%.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAde - ITCC Support Lead"},
-        {"id": "res-1", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Network", "title": "Network - N31 KCP Trenggalek Soekarno Hatta (UP)", "target": "IT Specialist Support", "pic": "Agung- ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan, \n\nDapat kami infokan bahwa layanan N31 KCP Trenggalek Soekarno Hatta pada pukul  10:35:39 AM sudah terpantau sudah UP dengan rincian sebagai berikut :\n\nN31 KCP Trenggalek Soekarno Hatta\nSDWAN 2 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 10:36:44 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:34 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:29 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:19 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:35:39 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n\nRegards,\nAgung- ITCC Support Lead"},
-        {"id": "res-2", "status": "RESOLVED", "source": "Eka 3.txt", "category": "URL Monitoring", "title": "URL Monitoring (App) - Health of EPS Clear (UP)", "target": "IT Specialist Support", "pic": "Ausa - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:15:13 PM terpantau up dengan rincian:\n\nHealth of EPS is clear.\nRoot Cause :\n1. Availability of EPS is up\n2. Response Time 193 < 65000 ms (threshold).\n\nRegards,\nAusa - ITCC Support Lead"},
-        {"id": "res-3", "status": "RESOLVED", "source": "Eka 3.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-M12-HA-NODE2 Clear (Hijau)", "target": "IT Specialist Support", "pic": "Ausa - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa Health of DC-M12-HA-NODE2 is clear.  pada Pukul 3:04:30 PM sudah terpantau Hijau dengan rincian:\n\n\tHealth of DC-M12-HA-NODE2 is clear.\nRoot Cause :\n1. Data Collection Successful\n2. DC-M12-HA-NODE2 is up\n3. Physical Memory Utilization 48 < 90 % (threshold).\n4. CPU Utilization 3 < 70 % (threshold).\n5. Run Queue 0 < 60 (threshold).\n6. 172.28.202.72:DiskUtilization-/grid --> Disk Utilization 86 < 90 % (threshold).\n7. 172.28.202.72:DiskUtilization-/system/contract --> Disk Utilization 0 < 70 % (threshold).\n8. 172.28.202.72:DiskUtilization-/dev/fd --> Disk Utilization 0 < 70 % (threshold).\n9. 172.28.202.72:DiskUtilization-/dev --> Disk Utilization 0 < 70 % (threshold).\n10. 172.28.202.72:DiskUtilization-/oracle --> Disk Utilization 66 < 80 % (threshold).\n11. 172.28.202.72:DiskUtilization-/export --> Disk Utilization 1 < 70 % (threshold).\n12. 172.28.202.72:DiskUtilization-/backup2 --> Disk Utilization 73 < 80 % (threshold).\n13. 172.28.202.72:DiskUtilization-/proc --> Disk Utilization 0 < 70 % (threshold).\n14. 172.28.202.72:DiskUtilization-/export/home --> Disk Utilization 9 < 70 % (threshold).\n15. 172.28.202.72:DiskUtilization-/system/zones --> Disk Utilization 1 < 70 % (threshold).\n16. 172.28.202.72:DiskUtilization-/devices --> Disk Utilization 0 < 70 % (threshold).\n17. 172.28.202.72:DiskUtilization-/system/object --> Disk Utilization 0 < 70 % (threshold).\n18. 172.28.202.72:DiskUtilization-/etc/dfs/sharetab --> Disk Utilization 0 < 70 % (threshold).\n19. 172.28.202.72:DiskUtilization-/export/home/sysadmin --> Disk Utilization 1 < 70 % (threshold).\n20. 172.28.202.72:DiskUtilization-/export/home/eisadmin --> Disk Utilization 1 < 70 % (threshold).\n21. 172.28.202.72:DiskUtilization-/etc/mnttab --> Disk Utilization 0 < 70 % (threshold).\n22. 172.28.202.72:DiskUtilization-/export/home/oracle --> Disk Utilization 1 < 70 % (threshold).\n23. 172.28.202.72:DiskUtilization-/system/volatile --> Disk Utilization 1 < 70 % (threshold).\n24. 172.28.202.72:DiskUtilization-/tmp --> Disk Utilization 1 < 70 % (threshold).\n25. 172.28.202.72:DiskUtilization-/rpool --> Disk Utilization 1 < 70 % (threshold).\n26. 172.28.202.72:DiskUtilization-/export/home/grid --> Disk Utilization 1 < 70 % (threshold).\n27. 172.28.202.72:DiskUtilization-/ --> Disk Utilization 2 < 70 % (threshold).21. NodeManager --> The Process is running\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusa - ITCC Support Lead"},
-        {"id": "res-4", "status": "RESOLVED", "source": "Eka 3.txt", "category": "AppMan / Server", "title": "Gamas Server & Storage DB AppMan - Selesai (9 Server Clear)", "target": "IT Specialist Support", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 7:44:09 AM Gamas ( Gangguan Massal) Sudah selesai pada DB AppMan  . dengan rincian:\n\t\n\t  Health of DRC-ECHANNEL-97 is clear\tDRC-ECHANNEL-97\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-ECHANNEL-76 is clear\tDC-ECHANNEL-76\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-SMILE-PHP8-01 is clear\tDC-SMILE-PHP8-01\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-ECHA-BSU-162 is clear\tDC-ECHA-BSU-162\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-ECHANNEL-97 is clear\tDC-ECHANNEL-97\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-ECHA-BSU-167 is clear\tDC-ECHA-BSU-167\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DRC-DOCKER-OS-252 is clear\tDRC-DOCKER-OS-252\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-BSU-140 is clear\tDC-BSU-140\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-SMILE-PHP8-12 is clear\tDC-SMILE-PHP8-12\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "res-5", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Kartu Digital Failure Rate 1.01%", "target": "IT Specialist Support", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan\n\nDapat kami infokan bahwa pada Pukul 12:20 AM  pada overview service (JMO-Kartu Digital) pada 15 menit terakhir dengan rincian:\nFailure Rate : 1.01%\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
-        {"id": "res-6", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "Elastic wslhk2 - Source WWW Sudah UP (0.00%)", "target": "IT Specialist Support", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 20:02:21  terpantau sudah UP pada Source WWW dengan rincian sebagai berikut:\n\n[wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t1\t0.00%\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terima kasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "res-7", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "Gamas Elastic wslhk2 - Sudah Selesai (0.00% Semua Channel)", "target": "IT Specialist Support", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 09:51  Gamas (Gangguan Massal) sudah selesai pada wslhk2 dengan rincian sebagai berikut :\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t0\t0\t0.00%\nBRIDISB\t0\t0\t0.00%\nCIMBNIAGA\t0\t0\t0.00%\nDIY\t1\t0\t0.00%\nFINNET\t24\t0\t0.00%\nGRAB\t0\t0\t0.00%\nJMO\t10\t0\t0.00%\nMANDIRI\t1\t0\t0.00%\nTOKOPEDIA\t0\t0\t0.00%\nWWW\t0\t0\t0.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "res-8", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "Elastic itcc1&30 - JSAGEN CIMBNIAGA 0.00% (Hijau)", "target": "IT Specialist Support", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 1:30:48 AM Aplikasi Elastic menunjukkan JSAGEN CIMBNIAGA 0.00% dengan Warna Hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "res-9", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "jmo_facematch 1% Baseline / jmo_login Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "RAma - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 09:46 PM Aplikasi Elastic menunjukkan jmo_login Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRAma - ITCC Support Lead"},
-        {"id": "res-10", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "email_otp_failure 10% Baseline / jmo_facematch5% (9.00% Hijau)", "target": "IT Specialist Support", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 14:50 PM Aplikasi Elastic menunjukkan jmo_facematch5% (5% Baseline) dengan persentase 9.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "res-11", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "jmo_login 5% Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 8:28 AM Aplikasi Elastic menunjukkan jmo_login 5% Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
-        {"id": "res-12", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "sms otp (internal) 1% Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 4:50 AM Aplikasi Elastic menunjukkan sms otp failure (internal) 1% Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
-        {"id": "res-13", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "sms otp (eksternal) 1% / 10% Baseline (35.00% Kuning)", "target": "IT Specialist Support", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 7:15 AM Aplikasi Elastic menunjukkan sms otp failure (eksternal) 10% Baseline dengan persentase 35.00% dengan warna kuning.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
-        {"id": "res-14", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Cloudera", "title": "Cloudera - HOST_CLOCK_OFFSET Good (cldr-worker07)", "target": "IT Specialist Support", "pic": "Ausha - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan pada pukul 11:45:42 PM bahwa layanan Cloudera Manager (cldr-worker07.bpjsketenagakerjaan.go.id) terpantau sudah normal kembali dengan alert:\n\t\nClock Offset Good\n1 Became Good\nThe health test result for HOST_CLOCK_OFFSET has become good: The host's clock is offset 0 second(s) from its NTP server.\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAusha - ITCC Support Lead"},
-        {"id": "res-15", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Trend Vision", "title": "Trend Vision One - Terpantau Hijau (64.3 Medium Risk)", "target": "IT Specialist Support", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 13:24 AM sudah terpantau hijau pada layar Trend vision one dengan rincian:\n\nAngka pada Executive Dashboard 64.3 ( Medium Risk)\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "war-1", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Network", "title": "Warroom Network - DUKCAPIL ADMINDUK Down (Ticket 1400971)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1400971\nIssue: Dapat kami infokan bahwa pada pukul 9:58:41 AM DUKCAPIL ADMINDUK Terpantau Down  dengan rincian :\n\nDUKCAPIL ADMINDUK\nVPN 20 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/30/2026, 10:35:16 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n\nSeverity : 🔴\nSource: PRTG\nMonitoring Category: Network\nAlert Time: 11/30/2026, 10:35:16 AM\nStatus: Open"},
-        {"id": "war-2", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Network", "title": "Warroom Network - SIPP Down / Otimon (Ticket 1391030)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1391030\nIssue:  Dapat kami infokan bahwa pada pukul 1:04:59 PM SIPP sudah Terpantau Down dengan rincian :\n\nSIPP\nsipp.bpjsketenagakerjaan.go.id\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/10/2026, 1:14:33 PM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n\nSeverity : 🔴\nSource:  Otimon\nMonitoring Category: Network\nAlert Time: 10/11/2026, 1:14:33 PM\nStatus:Open"},
-        {"id": "war-3", "status": "WARROOM", "source": "Warrom-1.txt", "category": "URL Monitoring", "title": "Warroom URL Monitoring (App) - SIDIA Down (Ticket 1396769)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1396769\nIssue: Dapat kami infokan bahwa pada pukul 11:28:12 PM, SIDIA terpantau Down dengan rincian :\n\nResource SIDIA is down.\nHealth is critical as the resource is not available\n\nSeverity : 🔴\nSource: Url Monitoring\nMonitoring Category: Application\nAlert Time:Nov 27, 2026 11:28:12 PM\nStatus: Open"},
-        {"id": "war-4", "status": "WARROOM", "source": "Warrom-1.txt", "category": "AppMan / Server", "title": "Warroom AppMan - DRC-ANTRIAN-75 Critical Disk 86% (Ticket 1402494)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket : 1402494\nIssue: Dapat kami infokan bahwa pada pukul 11:49:04 AM terdapat alert pada Health of DRC-ANTRIAN-75 is critical. dengan rincian :\n\nHealth of DRC-ANTRIAN-75 is critical.\nRoot Cause :\n1. 172.28.100.75:DiskUtilization-/ --> Disk Utilization 86 > 85 % (threshold).\n\nSeverity : 🔴\nSource:  Application Manager\nMonitoring Category: Server & Storage\nAlert Time:Nov 30, 2026 11:49:04 AM\nStatus: Open"},
-        {"id": "war-5", "status": "WARROOM", "source": "Warrom-1.txt", "category": "AppMan / Server", "title": "Warroom AppMan - DC-ANTRIAN-74 Critical Disk 86% (Ticket 1390995)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket 1390995\nIssue: Dapat kami infokan bahwa pada pukul 1:26:10 PM terdapat alert pada Health Health of DC-ANTRIAN-74  is Critical dengan rincian :\n\nHealth of DC-ANTRIAN-74 is critical.\nRoot Cause :\n1. 172.28.200.74:DiskUtilization-/www --> Disk Utilization 86 > 85 % (threshold).\n\nSeverity : 🔴\nSource:  Application Manager\nMonitoring Category: Server & Storage\nAlert Time: Nov 13, 2026 1:26:10 PM\nStatus: Open"},
-        {"id": "war-6", "status": "WARROOM", "source": "Warrom-1.txt", "category": "AppMan / Server", "title": "Warroom AppMan - DC-ECHA_200.96 Critical Disk 86% (Ticket 1387874)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1387874\nIssue: Dapat kami infokan bahwa pada pukul 4:53:55 PM terdapat alert pada Health of DC-ECHA_200.96 is critical. dengan rincian :\n\nHealth of DC-ECHA_200.96 is critical.\nRoot Cause :\n1. 172.28.200.96:DiskUtilization-/www --> Disk Utilization 86 > 85 % (threshold).\n\nSeverity : 🔴\nSource:  Application Manager\nMonitoring Category: Server & Storage\nAlert Time: Nov 4, 2026 4:53:55 PM\nStatus: Open"},
-        {"id": "war-7", "status": "WARROOM", "source": "Warrom-1.txt", "category": "AppMan / Server", "title": "Warroom AppMan - DC-NODEJSINT-200.33 Critical / node /ww down (Ticket 1392906)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1392906\nIssue: Issue: Dapat kami infokan bahwa pada pukul 7:56:29 PM Health of DC-NODEJSINT-200.33 is critical. dengan rincian :\n\nHealth of DC-NODEJSINT-200.33 is critical.\nRoot Cause :\n1. node /ww is down\n2. node /ww is down\n3. node /ww is down\n4. node /ww is down\n5. node /ww is down\n6. node /ww is down\n7. node /ww is down\n\nSeverity : 🔴\nSource:  Application Manager\nMonitoring Category: Server\nAlert Time:Nov 24, 2026 7:56:29 PM\nStatus: Open"},
-        {"id": "war-8", "status": "WARROOM", "source": "Warrom-1.txt", "category": "AppMan / Server", "title": "Warroom AppMan - DC-REDIS_OS-173 / ECHA-UBUNTU Critical (Ticket 1391523)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1391523\nIssue: Issue: Dapat kami infokan bahwa pada 7:24:35 AM terdapat alert pada Health of ECHA-UBUNTU-200.193 is critical. dengan rincian:\n\nHealth of DC-REDIS_OS-173 is critical.\nRoot Cause :\n1. 172.28.200.173:DiskUtilization-/ --> Disk Utilization 86 > 85 % (threshold).\n\nSeverity : 🔴\nSource:  Application Manager\nMonitoring Category: Server\nAlert Time: Nov 26, 2026 7:24:35 AM\nStatus: Open"},
-        {"id": "war-9", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Cloudera", "title": "Warroom Cloudera - HDFS_HA_NAMENODE_HEALTH Bad (Ticket 1391523)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1391523\nIssue: Dapat kami infokan bahwa pada Pukul 10:03:45 AM terdapat alert pada CLOUDERA dengan rincian:\n\nThe health test result for HDFS_HA_NAMENODE_HEALTH has become bad: NameNode summary: cldr-master01.bpjsketenagakerjaan.go.id (Availability: Active, Health: Bad), cldr-master02.bpjsketenagakerjaan.go.id (Availability: Standby, Health: Good). This health test reflects the health of the active NameNode.\n\nSeverity : 🔴\nSource: Cloudera\nMonitoring Category: Server\nAlert Time: 3/11/2026 10:03:45 AM\nStatus: Open"},
-        {"id": "war-10", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Dynatrace", "title": "Warroom Dynatrace / App - ECHA-UBUNTU-200.193 Severity Orange (Ticket 1396014)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1396014\nDapat kami infokan bahwa pada Pukul 8:52:07 PM Health of ECHA-UBUNTU-200.193 is critical. dengan rincian:\n\nHealth of ECHA-UBUNTU-200.193 is critical.\nRoot Cause :\n1. 172.28.200.193:DiskUtilization-/www --> Disk Utilization 86 > 85 % (threshold).\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nSeverity : 🟠\nSource: Url Monitoring\nMonitoring Category: Application\nAlert Time: Nov 18, 2026 4:46:31 AM\nStatus: Open"},
-        {"id": "war-11", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic wslhk2 - WWWDISB / BIMASAKTI 100.00% (Ticket 1401010)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\nBerikut Report live site preview dengan rincian sebagai berikut :\n\nTicket No: 1401010\nIssue: Dapat kami infokan bahwa pada pukul 14:41:00 PM dashboard elastic [wslhk2] Failure Count by Channel (WWWDISB) dengan Application Runtime Errors 1 dan Rate (1% Baseline) 100.00%\n\nSource\tValidation/ Input Errrors\tApplication Runtime Errors Rate (1% Baseline)\nBIMASAKTI\t0\t1\t100.00%\n\nSeverity : 🔴\nSource: Elastic\nMonitoring Category: Application\nAlert Time: 26/11/2026 10:12:00 AM\nStatus: Open"},
-        {"id": "war-12", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic wslhk2 - FINNET 100.00% (Ticket 1383554)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\nBerikut Report live site preview dengan rincian sebagai berikut :\n\nTicket No: 1383554\nIssue: Dapat kami infokan bahwa pada pukul 00:35 AM dashboard elastic [wslhk2] Failure Count by Channel (FINNET) dengan Application Runtime Errors 0 dan Rate (1% Baseline) 100.00%\n\n[wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nFINNET\t0\t0\t100.00%\n\nSeverity : 🔴\nSource: Elastic\nMonitoring Category: Application\nAlert Time: 15/11/2026 00:35 AM\nStatus: Open"},
-        {"id": "war-13", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic wslhk2 - BSM 100.00% Severity Hijau (Ticket 1397158)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\nBerikut Report live site preview dengan rincian sebagai berikut :\n\nTicket No: 1397158\nIssue: Dapat kami infokan bahwa pada pukul 13:53 PM terdapat alert dengan rincian :\n\nMonitoring dashboard ELASTIC, [wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBSM\t0\t1\t100.00%\n\nSeverity : 🟢\nSource: Elastic\nMonitoring Category: Application\nAlert Time: 15/09/2026 22:35 PM\nStatus: Open"},
-        {"id": "war-14", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic wslhk2 - KALTIMTARA 85.00% Severity Hijau (Ticket 1397159)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\nBerikut Report live site preview dengan rincian sebagai berikut :\n\nTicket No: 1397159\nIssue: Dapat kami infokan bahwa pada pukul 13:53 PM terdapat alert dengan rincian :\n\nMonitoring dashboard ELASTIC, [wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nKALTIMTARA\t1\t1\t85.00%\n\nSeverity : 🟢\nSource: Elastic\nMonitoring Category: Application\nAlert Time: 15/09/2026 22:35 PM\nStatus: Open"},
-        {"id": "war-15", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic wslhk2 - TOKOPEDIA 11.00% Resolved (Ticket 1384706)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\nBerikut Report live site preview dengan rincian sebagai berikut :\n\nTicket No: 1384706\nIssue: Dapat kami infokan bahwa pada pukul 10:06 AM terdapat alert dengan rincian :\n\nMonitoring dashboard ELASTIC, [wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nTOKOPEDIA\t0\t1\t11.00%\n\nSeverity : 🟢\nSource: Elastic\nMonitoring Category: Application\nAlert Time: 22/09/2026 10:06 PM\nStatus: Resolved"},
-        {"id": "war-16", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic wslhk2 - WWWDISB 1% Baseline 100.00% Merah (Ticket 1367751)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1367751\nIssue: Dapat kami infokan bahwa pada Pukul 11:22 Aplikasi Elastic menunjukkan WSLHK2 WWWDISB Failure Rate (1% Baseline) mencapai 100.00% dengan warna Merah.\n\nSeverity : 🔴\nSource:  Elastic\nMonitoring Category: Application\nAlert Time: 02/10/2026 11:22\nStatus: Open"},
-        {"id": "war-17", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic wslhk2 - GRAB 1% Baseline 100.00% Escalated (Ticket 1395988)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1395988\nIssue: Dapat kami infokan bahwa pada Pukul 20:49 Aplikasi Elastic menunjukkan WSLHK2 GRAB Failure Rate (1% Baseline) mencapai 100.00% dengan warna Merah.\n\nSeverity : 🔴\nSource:  Elastic\nMonitoring Category: Application\nAlert Time: 02/10/2026 11:22\nStatus: Escalated"},
-        {"id": "war-18", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic itcc1&30 - sms_otp_failure 5% Baseline 1000.00% (Ticket 1385176)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\nBerikut Report live site preview dengan rincian sebagai berikut :\n\nTicket : 1385176\nIssue: Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 20:04 PM Aplikasi Elastic sudah menunjukkan sms_otp_failure (5%  Baseline) mencapai 1000.00% dengan warna Merah\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nSeverity : 🔴\nSource : Elastic\nMonitoring Category : Application\nAlert Time : 27/10/2026 20:04 PM\nStatus : Open"},
-        {"id": "war-19", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic JSAGEN - CIMBNIAGA 10% Baseline 100.00% (Ticket 1376987)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Ticket No: 1376987\nDear IT Specialist Support BPJS Ketenagakerjaan,\nIssue: Dapat kami infokan bahwa pada Pukul 00:57 Aplikasi Elastic menunjukkan JSAGEN CIMBNIAGA 10% Baseline dengan persentase 100.00% dengan warna Merah.\n\nSeverity : 🔴\nSource: Elastic\nMonitoring Category: Application\nAlert Time: 15/11/2026 00:57\nStatus: Open"},
-        {"id": "war-20", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic JSAGEN - BNI 10% Baseline 100.00% (Ticket 1376987)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Ticket No: 1376987\nDear IT Specialist Support BPJS Ketenagakerjaan,\nIssue: Dapat kami infokan bahwa pada Pukul 00:57 Aplikasi Elastic menunjukkan JSAGEN BNI 10% Baseline dengan persentase 100.00% dengan warna Merah.\n\nSeverity : 🔴\nSource: Elastic\nMonitoring Category: Application\nAlert Time: 15/11/2026 00:57\nStatus: Open"},
-        {"id": "war-21", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Elastic", "title": "Warroom Elastic BPU - Gagal Pembayaran Bank Mandiri > 80% (Ticket 1342527)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Ticket No: 1342527\nDear IT Specialist Support BPJS Ketenagakerjaan,\nIssue: Dapat kami infokan bahwa pada Pukul 10:07 PM terjadi gagal pembayaran pada Bank Mandiri Melebihi 80% dalam waktu 30 menit.\n\nSeverity : 🔴\nSource: Elastic\nMonitoring Category: Application\nAlert Time: 21/08/2026 01:22\nStatus: Open"},
-        {"id": "war-22", "status": "WARROOM", "source": "Warrom-1.txt", "category": "Trend Vision", "title": "Warroom Trend Vision One - Executive Dashboard 56.7 Medium Risk (Ticket 1342527)", "target": "WhatsApp Grup Warroom", "pic": "ITCC Support (Warroom)", "note": "", "content": "Ticket No: 1342527\nDear IT Specialist Support BPJS Ketenagakerjaan,\nIssue: Dapat kami infokan bahwa pada 25/6/2025 18:34  terdapat alert pada layar Trend vision one dengan rincian:\nAngka pada Executive Dashboard 56.7 ( Medium Risk)\n\nSeverity : 🔴\nSource: Trend Vision One\nMonitoring Category: Application\nAlert Time: 21/08/2026 01:22\nStatus: Open"}
       ]
     };
 
     let currentTab = 'GENERATOR';
-    let currentCategory = 'Semua';
-    let searchQuery = '';
-    const editedContents = {};
-    const editingState = {};
     let showPasswords = false;
 
     let genChannel = 'EMAIL';
@@ -1125,19 +238,9 @@
     let ocrProgressText = '';
     let extractedRawText = '';
     let genCustomTime = '';
-    const savedPic = localStorage.getItem('itcc_selected_pic');
+    let savedPic = null;
+    try { savedPic = localStorage.getItem('itcc_selected_pic'); } catch (e) {}
     let genPic = (savedPic && DATA.pic_list.includes(savedPic)) ? savedPic : 'Eka Ari - ITCC Support';
-
-    const CATEGORIES = [
-      'Semua',
-      'Elastic',
-      'Network',
-      'AppMan / Server',
-      'URL Monitoring',
-      'Cloudera',
-      'Dynatrace',
-      'Trend Vision'
-    ];
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1206,9 +309,7 @@
         for (let x = 0; x < w; x++) {
           const i = rowOffset + x * 4;
           let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-          if (isDarkBanner) {
-            gray = 255 - gray;
-          }
+          if (isDarkBanner) gray = 255 - gray;
           if (gray > 225) {
             gray = 255;
           } else {
@@ -1287,9 +388,7 @@
 
       let lastDataIdx = firstDataIdx;
       for (let i = firstDataIdx; i < lines.length; i++) {
-        if (/^\d{1,2}\/\d{1,2}\/\d{2,4},/.test(lines[i])) {
-          lastDataIdx = i;
-        }
+        if (/^\d{1,2}\/\d{1,2}\/\d{2,4},/.test(lines[i])) lastDataIdx = i;
       }
 
       const trimmedEnd = lines.slice(0, lastDataIdx + 1);
@@ -1306,9 +405,7 @@
          /^[A-Z0-9]{2,4}\s+[A-Z][a-zA-Z]{2,}/.test(l))
       );
 
-      if (siteIdx === -1 && linkIdx > 0) {
-        siteIdx = linkIdx - 1;
-      }
+      if (siteIdx === -1 && linkIdx > 0) siteIdx = linkIdx - 1;
 
       const standardHeader = 'Date time\tStatus\tSub Status\tResponse Time\tCPU Usage';
       const result = [...trimmedEnd];
@@ -1325,15 +422,10 @@
         const prevLine = result[firstDataIdx - 1];
         const isGarbledHeader = !/\b(?:KCP|KC|Kacab|Kanwil|SDWAN|VPN|MPLS)\b/i.test(prevLine) &&
           (!/[A-Za-z]{4,}/.test(prevLine) || /date\s*time|sub\s*status|response|cpu/i.test(prevLine));
-        if (isGarbledHeader) {
-          result[firstDataIdx - 1] = standardHeader;
-        }
+        if (isGarbledHeader) result[firstDataIdx - 1] = standardHeader;
       }
 
-      if (siteIdx > 0) {
-        return result.slice(siteIdx);
-      }
-
+      if (siteIdx > 0) return result.slice(siteIdx);
       return result;
     }
 
@@ -1376,9 +468,7 @@
             break;
           }
         }
-        if (!placed) {
-          rows.push({ avgY: cy, avgH: h, words: [word] });
-        }
+        if (!placed) rows.push({ avgY: cy, avgH: h, words: [word] });
       }
 
       rows.sort((a, b) => a.avgY - b.avgY);
@@ -1395,11 +485,7 @@
             const prev = row.words[i - 1];
             const gap = curr.bbox.x0 - prev.bbox.x1;
             const charWidth = Math.max(6, (prev.bbox.x1 - prev.bbox.x0) / Math.max(1, prev.text.length));
-            if (gap > charWidth * 2.2) {
-              lineStr += '\t' + text;
-            } else {
-              lineStr += ' ' + text;
-            }
+            lineStr += gap > charWidth * 2.2 ? '\t' + text : ' ' + text;
           }
         }
         return lineStr;
@@ -1414,9 +500,7 @@
         return;
       }
 
-      if (uploadedImageUrl) {
-        URL.revokeObjectURL(uploadedImageUrl);
-      }
+      if (uploadedImageUrl) URL.revokeObjectURL(uploadedImageUrl);
       uploadedImageUrl = URL.createObjectURL(file);
       uploadedFileName = file.name || 'screenshot-alert.png';
       isProcessingOCR = true;
@@ -1456,9 +540,7 @@
 
         if (autoDetectStatus && extractedRawText) {
           const detectedSt = detectStatusFromText(extractedRawText);
-          if (detectedSt) {
-            genStatus = detectedSt;
-          }
+          if (detectedSt) genStatus = detectedSt;
         }
 
         isProcessingOCR = false;
@@ -1478,74 +560,44 @@
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const firstDataLine = lines.find(l => /\d{1,2}\/\d{1,2}\/\d{2,4}/.test(l));
       if (firstDataLine) {
-        if (/\bup\b/i.test(firstDataLine) && !/\bdown\b/i.test(firstDataLine)) {
-          return 'RESOLVED';
-        }
-        if (/\bdown\b/i.test(firstDataLine)) {
-          return 'OPEN';
-        }
+        if (/\bup\b/i.test(firstDataLine) && !/\bdown\b/i.test(firstDataLine)) return 'RESOLVED';
+        if (/\bdown\b/i.test(firstDataLine)) return 'OPEN';
       }
-      if (/\bis clear\b|\bsudah up\b|\bsudah selesai\b|\bbecame good\b|\bwarna hijau\b/i.test(raw)) {
-        return 'RESOLVED';
-      }
-      if (/\bis critical\b|\bhas become bad\b|\bterpantau down\b/i.test(raw)) {
-        return 'OPEN';
-      }
+      if (/\bis clear\b|\bsudah up\b|\bsudah selesai\b|\bbecame good\b|\bwarna hijau\b/i.test(raw)) return 'RESOLVED';
+      if (/\bis critical\b|\bhas become bad\b|\bterpantau down\b/i.test(raw)) return 'OPEN';
       return null;
     }
 
     function detectCategory(raw) {
-      if (/sdwan|kacab|kcp|kanwil|date\s*time\s+status|response\s*time\s+cpu\s*usage|\b(?:down|up)\s+(?:critical|warning)\b/i.test(raw)) {
-        return 'Network';
-      }
-      if (/hdfs|namenode|datanode|cloudera|cldr-|host_clock_offset/i.test(raw)) {
-        return 'Cloudera';
-      }
-      if (/dynatrace|jmo-pengkinian|jmo-kartu|failure rate\s*(overview)?\s*:/i.test(raw)) {
-        return 'Dynatrace';
-      }
-      if (/trend vision|executive dashboard|medium risk|high risk/i.test(raw)) {
-        return 'Trend Vision';
-      }
-      if (/wslhk|jssipp_menu|jmo_facematch|jmo_login|otp_failure|sms otp|baseline|failure count by channel|jsagen/i.test(raw)) {
-        return 'Elastic';
-      }
-      if (/urlmonitor|availability of|response time\s+\d+\s*[<>]\s*\d+\s*ms/i.test(raw)) {
-        return 'URL Monitoring';
-      }
-      if (/health of\s+(dc-|drc-)|diskutilization|wls_|linux linux|nodemanager/i.test(raw)) {
-        return 'AppMan / Server';
-      }
-      if (/health of\s+/i.test(raw)) {
-        return 'URL Monitoring';
-      }
+      if (/sdwan|kacab|kcp|kanwil|date\s*time\s+status|response\s*time\s+cpu\s*usage|\b(?:down|up)\s+(?:critical|warning)\b/i.test(raw)) return 'Network';
+      if (/hdfs|namenode|datanode|cloudera|cldr-|host_clock_offset/i.test(raw)) return 'Cloudera';
+      if (/dynatrace|jmo-pengkinian|jmo-kartu|failure rate\s*(overview)?\s*:/i.test(raw)) return 'Dynatrace';
+      if (/trend vision|executive dashboard|medium risk|high risk/i.test(raw)) return 'Trend Vision';
+      if (/wslhk|jssipp_menu|jmo_facematch|jmo_login|otp_failure|sms otp|baseline|failure count by channel|jsagen/i.test(raw)) return 'Elastic';
+      if (/urlmonitor|availability of|response time\s+\d+\s*[<>]\s*\d+\s*ms/i.test(raw)) return 'URL Monitoring';
+      if (/health of\s+(dc-|drc-)|diskutilization|wls_|linux linux|nodemanager/i.test(raw)) return 'AppMan / Server';
+      if (/health of\s+/i.test(raw)) return 'URL Monitoring';
       return 'Network';
     }
 
     function extractTimestamps(raw) {
+      const fmtAmPm = s => s.trim().replace(/\b([aApP])[mM]\b/, (_, ap) => `${ap.toUpperCase()}M`);
       const datedMatches = [...raw.matchAll(/(\d{1,2}\/\d{1,2}\/\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)/gi)];
       if (datedMatches.length > 0) {
         const latestDate = datedMatches[0][1];
         const sameLatestDate = datedMatches.filter(m => m[1] === latestDate);
-        const topTime = datedMatches[0][2].trim().replace(/\b([aApP])[mM]\b/, (_, ap) => `${ap.toUpperCase()}M`);
-        const smartTime = sameLatestDate[sameLatestDate.length - 1][2].trim().replace(/\b([aApP])[mM]\b/, (_, ap) => `${ap.toUpperCase()}M`);
-        const bottomTime = datedMatches[datedMatches.length - 1][2].trim().replace(/\b([aApP])[mM]\b/, (_, ap) => `${ap.toUpperCase()}M`);
         return {
-          smart: smartTime,
-          top: topTime,
-          bottom: bottomTime
+          smart: fmtAmPm(sameLatestDate[sameLatestDate.length - 1][2]),
+          top: fmtAmPm(datedMatches[0][2]),
+          bottom: fmtAmPm(datedMatches[datedMatches.length - 1][2])
         };
       }
 
       const timeOnly = [...raw.matchAll(/\b(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)\b/gi)];
       if (timeOnly.length > 0) {
-        const firstT = timeOnly[0][1].trim().replace(/\b([aApP])[mM]\b/, (_, ap) => `${ap.toUpperCase()}M`);
-        const lastT = timeOnly[timeOnly.length - 1][1].trim().replace(/\b([aApP])[mM]\b/, (_, ap) => `${ap.toUpperCase()}M`);
-        return {
-          smart: firstT,
-          top: firstT,
-          bottom: lastT
-        };
+        const firstT = fmtAmPm(timeOnly[0][1]);
+        const lastT = fmtAmPm(timeOnly[timeOnly.length - 1][1]);
+        return { smart: firstT, top: firstT, bottom: lastT };
       }
 
       const now = new Date();
@@ -1579,11 +631,7 @@
       if (!trimmed) {
         return {
           category: catOverride === 'AUTO' ? 'Network' : catOverride,
-          smartTime: '',
-          topTime: '',
-          bottomTime: '',
-          subject: '',
-          body: ''
+          smartTime: '', topTime: '', bottomTime: '', subject: '', body: ''
         };
       }
 
@@ -1751,116 +799,17 @@
     }
 
     // ==================== RENDER FUNCTIONS ====================
-    function renderStats() {
-      const openCount = DATA.templates.filter(t => t.status === 'OPEN').length;
-      const escCount = DATA.templates.filter(t => t.status === 'ESCALATED').length;
-      const resCount = DATA.templates.filter(t => t.status === 'RESOLVED').length;
-      const warCount = DATA.templates.filter(t => t.status === 'WARROOM').length;
-
-      const cards = [
-        {
-          key: 'GENERATOR',
-          label: 'Upload Gambar',
-          value: '🖼️ Otomatis',
-          sub: 'Email / WA Warroom',
-          badge: 'OCR AUTO',
-          badgeClass: 'badge-cat'
-        },
-        {
-          key: 'WARROOM',
-          label: 'WA Grup Warroom',
-          value: warCount,
-          sub: 'Sumber: Warrom-1.txt',
-          badge: 'WARROOM',
-          badgeClass: 'badge-WARROOM'
-        },
-        {
-          key: 'OPEN',
-          label: 'Template OPEN',
-          value: openCount,
-          sub: 'Sumber: Eka 1.txt',
-          badge: 'OPEN',
-          badgeClass: 'badge-OPEN'
-        },
-        {
-          key: 'ESCALATED',
-          label: 'Template ESCALATED',
-          value: escCount,
-          sub: 'Sumber: Eka 2.txt (@ODD)',
-          badge: 'ESCALATED',
-          badgeClass: 'badge-ESCALATED'
-        },
-        {
-          key: 'RESOLVED',
-          label: 'Template RESOLVED',
-          value: resCount,
-          sub: 'Sumber: Eka 3.txt (UP/Clear)',
-          badge: 'RESOLVED',
-          badgeClass: 'badge-RESOLVED'
-        },
-        {
-          key: 'ACCOUNTS',
-          label: 'Akun & Tools',
-          value: DATA.team_accounts.length + DATA.tool_credentials.length,
-          sub: '11 Tim ITCC & 5 Tools',
-          badge: 'AKSES',
-          badgeClass: 'badge-cat'
-        }
-      ];
-
-      document.getElementById('statsGrid').innerHTML = cards.map(c => `
-        <div class="stat-card ${currentTab === c.key ? 'active' : ''}" onclick="setTab('${c.key}')">
-          <div>
-            <div class="stat-label">${c.label}</div>
-            <div class="stat-value">${c.value}</div>
-            <div class="stat-sub">${c.sub}</div>
-          </div>
-          <span class="stat-badge ${c.badgeClass}">${c.badge}</span>
-        </div>
-      `).join('');
+    function renderTabs() {
+      const btn = document.getElementById('accountsBtn');
+      if (btn) {
+        btn.textContent = currentTab === 'ACCOUNTS'
+          ? '⬅️ Kembali ke Upload Gambar'
+          : '🔐 Akun & Kredensial';
+      }
     }
 
-    function renderTabs() {
-      const counts = {
-        ALL: DATA.templates.length,
-        WARROOM: DATA.templates.filter(t => t.status === 'WARROOM').length,
-        OPEN: DATA.templates.filter(t => t.status === 'OPEN').length,
-        ESCALATED: DATA.templates.filter(t => t.status === 'ESCALATED').length,
-        RESOLVED: DATA.templates.filter(t => t.status === 'RESOLVED').length,
-        ACCOUNTS: DATA.team_accounts.length + DATA.tool_credentials.length
-      };
-
-      const tabs = [
-        { key: 'GENERATOR', label: '🖼️ Upload Gambar (Otomatis)', count: null },
-        { key: 'WARROOM', label: '💬 WARROOM (WA Grup)', count: counts.WARROOM },
-        { key: 'ALL', label: 'Semua Template', count: counts.ALL },
-        { key: 'OPEN', label: '🔴 OPEN', count: counts.OPEN },
-        { key: 'ESCALATED', label: '🟠 ESCALATED', count: counts.ESCALATED },
-        { key: 'RESOLVED', label: '🟢 RESOLVED', count: counts.RESOLVED },
-        { key: 'ACCOUNTS', label: '🔐 Akun & Kredensial', count: counts.ACCOUNTS }
-      ];
-
-      document.getElementById('statusTabs').innerHTML = tabs.map(t => `
-        <button class="tab-btn ${currentTab === t.key ? 'active' : ''}" onclick="setTab('${t.key}')">
-          ${t.label}
-          ${t.count !== null ? `<span class="tab-count">${t.count}</span>` : ''}
-        </button>
-      `).join('');
-
-      const catBar = document.getElementById('categoryBar');
-      const searchBox = document.getElementById('searchContainer');
-      const showFilter = ['ALL', 'WARROOM', 'OPEN', 'ESCALATED', 'RESOLVED'].includes(currentTab);
-
-      if (!showFilter) {
-        catBar.style.display = 'none';
-        searchBox.style.display = 'none';
-      } else {
-        catBar.style.display = 'flex';
-        searchBox.style.display = 'block';
-        catBar.innerHTML = `<span class="category-label">Filter Sistem:</span>` + CATEGORIES.map(cat => `
-          <button class="cat-pill ${currentCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
-        `).join('');
-      }
+    function toggleAccountsView() {
+      setTab(currentTab === 'ACCOUNTS' ? 'GENERATOR' : 'ACCOUNTS');
     }
 
     function renderGeneratorView() {
@@ -2101,9 +1050,7 @@
     }
 
     function resetUploadedImage() {
-      if (uploadedImageUrl) {
-        URL.revokeObjectURL(uploadedImageUrl);
-      }
+      if (uploadedImageUrl) URL.revokeObjectURL(uploadedImageUrl);
       uploadedImageUrl = '';
       uploadedFileName = '';
       extractedRawText = '';
@@ -2151,7 +1098,7 @@
 
     function setGenPic(pic) {
       genPic = pic;
-      localStorage.setItem('itcc_selected_pic', pic);
+      try { localStorage.setItem('itcc_selected_pic', pic); } catch (e) {}
       refreshGeneratorOutputsOnly();
     }
 
@@ -2193,7 +1140,6 @@
           const file = item.getAsFile();
           if (currentTab !== 'GENERATOR') {
             currentTab = 'GENERATOR';
-            renderStats();
             renderTabs();
           }
           processUploadedFile(file);
@@ -2207,7 +1153,7 @@
         <div class="accounts-grid">
           <div class="panel-card">
             <div class="panel-header">
-              <h2>👥 Akun Team ITCC (Eka 1.txt)</h2>
+              <h2>👥 Akun Team ITCC</h2>
               <button class="btn" onclick="copyAllTeamAccounts()">Salin Semua</button>
             </div>
             <table class="data-table">
@@ -2237,7 +1183,7 @@
           <div style="display:flex; flex-direction:column; gap:20px;">
             <div class="panel-card">
               <div class="panel-header">
-                <h2>🔑 Kredensial Monitoring Tools (Eka 1.txt)</h2>
+                <h2>🔑 Kredensial Monitoring Tools</h2>
                 <button class="btn" onclick="togglePasswords()">
                   ${showPasswords ? '🙈 Sembunyikan' : '👁️ Tampilkan Password'}
                 </button>
@@ -2273,7 +1219,7 @@
 
             <div class="panel-card">
               <div class="panel-header">
-                <h2>📋 Daftar Personel / PIC (Eka 3.txt)</h2>
+                <h2>📋 Daftar Personel / PIC</h2>
                 <span style="font-size:12px; color:var(--text-soft);">${DATA.additional_personnel.length} Personel</span>
               </div>
               <div class="personnel-list">
@@ -2291,118 +1237,18 @@
       document.getElementById('mainContent').innerHTML = html;
     }
 
-    function renderTemplatesView() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = DATA.templates.filter(t => {
-        if (currentTab !== 'ALL' && t.status !== currentTab) return false;
-        if (currentCategory !== 'Semua' && t.category !== currentCategory) return false;
-        if (!q) return true;
-        const currentText = (editedContents[t.id] ?? t.content).toLowerCase();
-        return (
-          t.title.toLowerCase().includes(q) ||
-          t.category.toLowerCase().includes(q) ||
-          t.target.toLowerCase().includes(q) ||
-          t.pic.toLowerCase().includes(q) ||
-          t.source.toLowerCase().includes(q) ||
-          currentText.includes(q)
-        );
-      });
-
-      if (filtered.length === 0) {
-        document.getElementById('mainContent').innerHTML = `
-          <div class="empty-state">
-            <h3 style="margin-bottom:6px; color:var(--text-main);">Tidak ada template yang cocok</h3>
-            <p>Coba ubah kata kunci pencarian atau pilih tab / kategori sistem lainnya.</p>
-          </div>
-        `;
-        return;
-      }
-
-      const html = `<div class="templates-grid">` + filtered.map(t => {
-        const textValue = editedContents[t.id] ?? t.content;
-        const isEditing = !!editingState[t.id];
-        const isModified = editedContents[t.id] !== undefined && editedContents[t.id] !== t.content;
-
-        return `
-          <article class="tpl-card">
-            <div class="tpl-header">
-              <div>
-                <div class="tpl-badges">
-                  <span class="badge badge-${t.status}">${t.status}</span>
-                  <span class="badge badge-cat">${escapeHtml(t.category)}</span>
-                  <span class="badge badge-src">${escapeHtml(t.source)}</span>
-                  ${isModified ? '<span class="badge badge-ESCALATED">Diedit</span>' : ''}
-                </div>
-                <div class="tpl-title">${escapeHtml(t.title)}</div>
-                <div class="tpl-meta">Target: <strong>${escapeHtml(t.target)}</strong> &bull; PIC: ${escapeHtml(t.pic)}</div>
-              </div>
-              <div class="tpl-actions">
-                ${isModified ? `<button class="btn" onclick="resetTemplate('${t.id}')" title="Kembalikan ke teks asli">↺ Reset</button>` : ''}
-                <button class="btn" onclick="toggleEdit('${t.id}')">
-                  ${isEditing ? '✅ Selesai' : '✏️ Edit'}
-                </button>
-                <button class="btn btn-primary" onclick="copyTemplate('${t.id}')">
-                  📋 Copy
-                </button>
-              </div>
-            </div>
-            ${t.note ? `<div class="tpl-note">⚠️ ${escapeHtml(t.note)}</div>` : ''}
-            <div class="tpl-body">
-              ${isEditing
-                ? `<textarea class="tpl-textarea" oninput="updateTemplateText('${t.id}', this.value)">${escapeHtml(textValue)}</textarea>`
-                : `<pre class="tpl-pre">${escapeHtml(textValue)}</pre>`
-              }
-            </div>
-          </article>
-        `;
-      }).join('') + `</div>`;
-
-      document.getElementById('mainContent').innerHTML = html;
-    }
-
     function render() {
-      renderStats();
       renderTabs();
-      if (currentTab === 'GENERATOR') {
-        renderGeneratorView();
-      } else if (currentTab === 'ACCOUNTS') {
+      if (currentTab === 'ACCOUNTS') {
         renderAccountsView();
       } else {
-        renderTemplatesView();
+        renderGeneratorView();
       }
     }
 
     function setTab(tab) {
       currentTab = tab;
       render();
-    }
-
-    function setCategory(cat) {
-      currentCategory = cat;
-      render();
-    }
-
-    function toggleEdit(id) {
-      editingState[id] = !editingState[id];
-      renderTemplatesView();
-    }
-
-    function updateTemplateText(id, val) {
-      editedContents[id] = val;
-    }
-
-    function resetTemplate(id) {
-      delete editedContents[id];
-      editingState[id] = false;
-      renderTemplatesView();
-      showToast('Template dikembalikan ke versi asli');
-    }
-
-    function copyTemplate(id) {
-      const tpl = DATA.templates.find(t => t.id === id);
-      if (!tpl) return;
-      const textToCopy = editedContents[id] ?? tpl.content;
-      copyText(textToCopy, `Template "${tpl.title}" disalin!`);
     }
 
     function togglePasswords() {
@@ -2414,24 +1260,6 @@
       const lines = ['Akun Team ITCC', ...DATA.team_accounts.map(a => `${a.name} : ${a.code}`)];
       copyText(lines.join('\n'), 'Semua Akun Team ITCC disalin!');
     }
-
-    const searchInput = document.getElementById('searchInput');
-    const clearSearch = document.getElementById('clearSearch');
-
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      clearSearch.style.display = searchQuery ? 'block' : 'none';
-      if (['ALL', 'WARROOM', 'OPEN', 'ESCALATED', 'RESOLVED'].includes(currentTab)) {
-        renderTemplatesView();
-      }
-    });
-
-    clearSearch.addEventListener('click', () => {
-      searchQuery = '';
-      searchInput.value = '';
-      clearSearch.style.display = 'none';
-      renderTemplatesView();
-    });
 
     const themeToggle = document.getElementById('themeToggle');
     themeToggle.addEventListener('click', () => {
