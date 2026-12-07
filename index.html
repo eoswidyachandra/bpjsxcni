@@ -388,8 +388,15 @@
       gap: 12px;
     }
 
-    @media (max-width: 540px) {
-      .form-row-2 {
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1.1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .form-row-2,
+      .form-row-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -808,11 +815,20 @@
       border: 1px solid var(--border-strong);
       padding: 8px 14px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .role-section-title {
+      padding: 10px 16px 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
     }
 
     .empty-state {
@@ -900,8 +916,7 @@
         {"name": "Angga", "code": "NXHD-3PKZ-RKXN-JD7Y"},
         {"name": "Sigit", "code": "83JP-P5S7-QJHD-4AUY"},
         {"name": "Fahmi", "code": "SDPU-C3QE-UWE6-WPUB"},
-        {"name": "Jeremi", "code": "SDPU-C3QE-UWE6-WPUB"},
-        
+        {"name": "Jeremi", "code": "SDPU-C3QE-UWE6-WPUB"}
       ],
       tool_credentials: [
         {"tool": "appman", "username": "monitoring", "password": "Itcc@2024"},
@@ -910,83 +925,85 @@
         {"tool": "cloudera", "username": "monitoring", "password": "monitoring#2024"},
         {"tool": "dynatrace", "username": "admin", "password": "P@ssw0rd123!"}
       ],
-      additional_personnel: ["Rustanto", "Heri Wibowo", "Chiko", "Haris Maulidin"],
-      pic_list: [
-        "Eka - ITCC Support",
-        "Eka - ITCC Leader",
-        "Agung - ITCC Support",
-        "Agung - ITCC Support Lead",
-        "Rama - ITCC Support Lead",
-        "Ausha - ITCC Support",
-        "Ausha - ITCC Support Lead",
-        "Ausa - ITCC Support Lead",
-        "Ade - ITCC Support",
-        "Ade - ITCC Support Lead",
-        "Sigit - ITCC Support Lead",
-        "Bariq - ITCC Support",
-        "Samuel - ITCC Support Lead",
-        "Ikbal & Samuel - ITCC Support",
-        "Marchel - ITCC Support Lead",
-        "Syahreza - ITCC Support",
-        "Jeremi- ITCC Support",
-        "Auli - ITCC Support",
-        "Aldy - ITCC Support",
-        "Angga - ITCC Support",
-        "Fahmi - ITCC Support",
-        "Rustanto - ITCC Support",
-        "Heri Wibowo - ITCC Support",
-        "Chiko - ITCC Support",
-        "Haris Maulidin - ITCC Support"
-      ],
+      pic_roles: {
+        "ITCC Support": [
+          "Eka Ari",
+          "Syahreza",
+          "Samuel S.",
+          "Jeremi Hesekiel",
+          "Rinaldy W.",
+          "Fahmi Hidayat",
+          "Hadi Angga",
+          "Marcelino M.",
+          "A. Baihaqi",
+          "Ade Jumanta",
+          "Agung",
+          "Ausha J.",
+          "L. Akrama",
+          "Sigit Febrianto"
+        ],
+        "ITCC Support Lead": [
+          "Sigit Febrianto",
+          "L. Akrama",
+          "Ausha J.",
+          "Agung",
+          "Ade Jumanta",
+          "A. Baihaqi",
+          "Marcelino M."
+        ],
+        "Supervisor": [
+          "Auli Stanza"
+        ]
+      },
       templates: [
-        {"id": "open-1", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic2 - jssipp_menu", "target": "IT Specialist Support", "pic": "Eka - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] terpantau DOWN dengan rincian sebagai :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka  - ITCC Support"},
-        {"id": "open-2", "status": "OPEN", "source": "Eka 1.txt", "category": "Network", "title": "Network - 103 KCP Manokwari Esau Sesa", "target": "IT Specialist Support", "pic": "Eka - ITCC Support", "note": "", "content": "subjek : Pelaporan Network Monitoring 103 KCP Manokwari Esau Sesa\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan di 103 KCP Manokwari Esau Sesa pada Pukul 23:03:00 PM terpantau DOWN dengan rincian sebagai :\n103 KCP Manokwari Esau Sesa\nSDWAN 2 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 10:52:30 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:52:05 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:52:01 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:51:46 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:51:40 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka - ITCC Support"},
+        {"id": "open-1", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic2 - jssipp_menu", "target": "IT Specialist Support", "pic": "Eka Ari - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] terpantau DOWN dengan rincian sebagai :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka Ari - ITCC Support"},
+        {"id": "open-2", "status": "OPEN", "source": "Eka 1.txt", "category": "Network", "title": "Network - 103 KCP Manokwari Esau Sesa", "target": "IT Specialist Support", "pic": "Eka Ari - ITCC Support", "note": "", "content": "subjek : Pelaporan Network Monitoring 103 KCP Manokwari Esau Sesa\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan di 103 KCP Manokwari Esau Sesa pada Pukul 23:03:00 PM terpantau DOWN dengan rincian sebagai :\n103 KCP Manokwari Esau Sesa\nSDWAN 2 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 10:52:30 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:52:05 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:52:01 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:51:46 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:51:40 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka Ari - ITCC Support"},
         {"id": "open-3", "status": "OPEN", "source": "Eka 1.txt", "category": "URL Monitoring", "title": "URL Monitoring (App) - EPS Critical", "target": "IT Specialist Support", "pic": "Agung - ITCC Support", "note": "", "content": "Subject : Pelaporan URL Monitoring EPS\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nHealth of EPS is critical.\nRoot Cause :\n1. Response Time 127872 > 65000 ms (threshold).\n\nRegards,\nAgung - ITCC Support"},
-        {"id": "open-4", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-RPT-200.22 / 200.23", "target": "IT Specialist Support", "pic": "Agung - ITCC Support", "note": "Note : Server storage (DC- atau DRC-). Kalau masih bingung minta tolong tanya ke Leadernya atau SPV ya geng", "content": "Subject : Pelaporan Server Storage Health of DC-RPT-200.22  is critical.\n\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:48:23 PM terdapat alert pada Health of DC-RPT-200.22 is critical. dengan rincian:\n\nHealth of DC-RPT-200.23 is critical.\nRoot Cause :\n1. WLS_REPORTS is down\n\nRegards,\nAgung  - ITCC Support"},
-        {"id": "open-5", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Gamas Server & Storage DB AppMan - wslhk", "target": "IT Specialist Support", "pic": "Ausha - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 11:19:09 AM  Masih terjadi Gamas ( Gangguan Massal) pada wslhk  . dengan rincian:\n\t\nSULSELBAR\t0\t1\t100.00%\nWWW\t0\t6\t100.00%\nMANDIRI\t7\t4\t84.00%\nBCA\t0\t7\t69.00%\nBRIDISB\t0\t34\t63.00%\nCIMBNIAGA\t0\t2\t62.00%\nBSM\t2\t1\t57.00%\nFINNET\t6\t7\t46.00%\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAusha - ITCC Support Lead"},
-        {"id": "open-6", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DRC-ANTRIAN-75 (Disk Utilization)", "target": "IT Specialist Support", "pic": "Eka - ITCC Leader", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 5:54:16 PM terdapat alert pada Health of DRC-ANTRIAN-75 is critical. dengan rincian:\n\nHealth of DRC-ANTRIAN-75 is critical.\nRoot Cause :\n1. 172.28.100.75:DiskUtilization-/ --> Disk Utilization 86 > 85 % (threshold).\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nEka  - ITCC Leader"},
-        {"id": "open-7", "status": "OPEN", "source": "Eka 1.txt", "category": "Cloudera", "title": "Cloudera - HDFS Status Health Merah (NameNode)", "target": "IT Specialist Support", "pic": "Ade - ITCC Support", "note": "", "content": "Subjek : Pelaporan Server Storage HDFS Status Health Merah\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 4:35:46 PM terdapat alert pada HDFS_HA_NAMENODE_HEALTH has become bad dengan rincian:\n\nNameNode Health Bad\n1 Became Bad\nThe health test result for HDFS_HA_NAMENODE_HEALTH has become bad: NameNode summary: cldr-master01.bpjsketenagakerjaan.go.id (Availability: Active, Health: Bad), cldr-master02.bpjsketenagakerjaan.go.id (Availability: Standby, Health: Good). This health test reflects the health of the active NameNode.\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAde - ITCC Support"},
-        {"id": "open-8", "status": "OPEN", "source": "Eka 1.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Pengkinian Failure Rate 51.02%", "target": "IT Specialist Support", "pic": "Ikbal & Samuel - ITCC Support", "note": "", "content": "subject : Pelaporan Dynatrace JMO Pengkinian Failure Rate Overview 51.02%\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada 04:51 terdapat alert pada overview service (JMO-Pengkinian) dengan rincian:\nFailure Rate : 51.02%\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\n\nRegards,\nIkbal & Samuel - ITCC Support"},
-        {"id": "open-9", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic wslhk2 - Failure Count by Channel Source (WWW)", "target": "IT Specialist Support", "pic": "Agung - ITCC Support", "note": "", "content": "Subjek : Pelaporan Insiden Monitoring ITCC - [wslhk2] Failure Count by Channel Source (WWW)\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 19:51  [wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t2\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAgung  - ITCC Support"},
-        {"id": "open-10", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Gamas pada wslhk2 (Multi Channel)", "target": "IT Specialist Support", "pic": "Eka - ITCC Support", "note": "", "content": "Subjek : Pelaporan Insiden Monitoring ITCC - GAMAS pada wslhk2 \n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:51 Masih Terjadi GAMAS (Gangguan Massal) pada wslhk2 dengan rincian sebagai berikut : \nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t1\t4\t100.00%\nBRIDISB\t0\t17\t100.00%\nBSM\t4\t2\t100.00%\nFINNET\t0\t52\t100.00%\nJMO\t1\t1\t100.00%\nTOKOPEDIA\t0\t22\t100.00%\nWWW\t0\t7\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka  - ITCC Support"},
-        {"id": "open-11", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic itcc1&30 - jmo_facematch5% (94.00%)", "target": "IT Specialist Support", "pic": "Eka - ITCC Support", "note": "", "content": "Subjek : Pelaporan Elastic ITCCjmo_facematch5%  Baseline dengan persentase 94.00%\n\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 00:57 AM Aplikasi Elastic menunjukkan jmo_facematch5%\ndengan persentase 94.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka - ITCC Support"},
-        {"id": "open-12", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic BPU - Mandiri Payment Failure > 80%", "target": "IT Specialist Support", "pic": "Samuel - ITCC Support Lead", "note": "", "content": "Subjek : Elastic Mandiri Payment Failure melebihi 80 %\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:07 PM terjadi gagal pembayaran pada Bank Mandiri Melebihi 80% dalam waktu 30 menit.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSamuel - ITCC Support Lead"},
-        {"id": "open-13", "status": "OPEN", "source": "Eka 1.txt", "category": "Trend Vision", "title": "Trend Vision One - Executive Dashboard 56.7 (Medium Risk)", "target": "IT Specialist Support", "pic": "Samuel - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada 25/6/2025 18:34  terdapat alert pada layar Trend vision one dengan rincian:\n\nAngka pada Executive Dashboard 56.7 ( Medium Risk)\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\nSamuel - ITCC Support Lead"},
-        {"id": "esc-1", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "Elastic2 - jssipp_menu (Escalated)", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausha - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] masih terpantau Down dengan rincian sebagai berikut :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha  - ITCC Support"},
+        {"id": "open-4", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-RPT-200.22 / 200.23", "target": "IT Specialist Support", "pic": "Agung - ITCC Support", "note": "Note : Server storage (DC- atau DRC-). Kalau masih bingung minta tolong tanya ke Leadernya atau SPV ya geng", "content": "Subject : Pelaporan Server Storage Health of DC-RPT-200.22  is critical.\n\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:48:23 PM terdapat alert pada Health of DC-RPT-200.22 is critical. dengan rincian:\n\nHealth of DC-RPT-200.23 is critical.\nRoot Cause :\n1. WLS_REPORTS is down\n\nRegards,\nAgung - ITCC Support"},
+        {"id": "open-5", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Gamas Server & Storage DB AppMan - wslhk", "target": "IT Specialist Support", "pic": "Ausha J. - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 11:19:09 AM  Masih terjadi Gamas ( Gangguan Massal) pada wslhk  . dengan rincian:\n\t\nSULSELBAR\t0\t1\t100.00%\nWWW\t0\t6\t100.00%\nMANDIRI\t7\t4\t84.00%\nBCA\t0\t7\t69.00%\nBRIDISB\t0\t34\t63.00%\nCIMBNIAGA\t0\t2\t62.00%\nBSM\t2\t1\t57.00%\nFINNET\t6\t7\t46.00%\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAusha J. - ITCC Support Lead"},
+        {"id": "open-6", "status": "OPEN", "source": "Eka 1.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DRC-ANTRIAN-75 (Disk Utilization)", "target": "IT Specialist Support", "pic": "Eka Ari - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 5:54:16 PM terdapat alert pada Health of DRC-ANTRIAN-75 is critical. dengan rincian:\n\nHealth of DRC-ANTRIAN-75 is critical.\nRoot Cause :\n1. 172.28.100.75:DiskUtilization-/ --> Disk Utilization 86 > 85 % (threshold).\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nEka Ari - ITCC Support"},
+        {"id": "open-7", "status": "OPEN", "source": "Eka 1.txt", "category": "Cloudera", "title": "Cloudera - HDFS Status Health Merah (NameNode)", "target": "IT Specialist Support", "pic": "Ade Jumanta - ITCC Support", "note": "", "content": "Subjek : Pelaporan Server Storage HDFS Status Health Merah\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 4:35:46 PM terdapat alert pada HDFS_HA_NAMENODE_HEALTH has become bad dengan rincian:\n\nNameNode Health Bad\n1 Became Bad\nThe health test result for HDFS_HA_NAMENODE_HEALTH has become bad: NameNode summary: cldr-master01.bpjsketenagakerjaan.go.id (Availability: Active, Health: Bad), cldr-master02.bpjsketenagakerjaan.go.id (Availability: Standby, Health: Good). This health test reflects the health of the active NameNode.\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAde Jumanta - ITCC Support"},
+        {"id": "open-8", "status": "OPEN", "source": "Eka 1.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Pengkinian Failure Rate 51.02%", "target": "IT Specialist Support", "pic": "Samuel S. - ITCC Support", "note": "", "content": "subject : Pelaporan Dynatrace JMO Pengkinian Failure Rate Overview 51.02%\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada 04:51 terdapat alert pada overview service (JMO-Pengkinian) dengan rincian:\nFailure Rate : 51.02%\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\n\nRegards,\nSamuel S. - ITCC Support"},
+        {"id": "open-9", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic wslhk2 - Failure Count by Channel Source (WWW)", "target": "IT Specialist Support", "pic": "Agung - ITCC Support", "note": "", "content": "Subjek : Pelaporan Insiden Monitoring ITCC - [wslhk2] Failure Count by Channel Source (WWW)\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 19:51  [wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t2\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support"},
+        {"id": "open-10", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Gamas pada wslhk2 (Multi Channel)", "target": "IT Specialist Support", "pic": "Eka Ari - ITCC Support", "note": "", "content": "Subjek : Pelaporan Insiden Monitoring ITCC - GAMAS pada wslhk2 \n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:51 Masih Terjadi GAMAS (Gangguan Massal) pada wslhk2 dengan rincian sebagai berikut : \nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t1\t4\t100.00%\nBRIDISB\t0\t17\t100.00%\nBSM\t4\t2\t100.00%\nFINNET\t0\t52\t100.00%\nJMO\t1\t1\t100.00%\nTOKOPEDIA\t0\t22\t100.00%\nWWW\t0\t7\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka Ari - ITCC Support"},
+        {"id": "open-11", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic itcc1&30 - jmo_facematch5% (94.00%)", "target": "IT Specialist Support", "pic": "Eka Ari - ITCC Support", "note": "", "content": "Subjek : Pelaporan Elastic ITCCjmo_facematch5%  Baseline dengan persentase 94.00%\n\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 00:57 AM Aplikasi Elastic menunjukkan jmo_facematch5%\ndengan persentase 94.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka Ari - ITCC Support"},
+        {"id": "open-12", "status": "OPEN", "source": "Eka 1.txt", "category": "Elastic", "title": "Elastic BPU - Mandiri Payment Failure > 80%", "target": "IT Specialist Support", "pic": "Samuel S. - ITCC Support", "note": "", "content": "Subjek : Elastic Mandiri Payment Failure melebihi 80 %\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:07 PM terjadi gagal pembayaran pada Bank Mandiri Melebihi 80% dalam waktu 30 menit.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSamuel S. - ITCC Support"},
+        {"id": "open-13", "status": "OPEN", "source": "Eka 1.txt", "category": "Trend Vision", "title": "Trend Vision One - Executive Dashboard 56.7 (Medium Risk)", "target": "IT Specialist Support", "pic": "Samuel S. - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada 25/6/2025 18:34  terdapat alert pada layar Trend vision one dengan rincian:\n\nAngka pada Executive Dashboard 56.7 ( Medium Risk)\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\nSamuel S. - ITCC Support"},
+        {"id": "esc-1", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "Elastic2 - jssipp_menu (Escalated)", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausha J. - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] masih terpantau Down dengan rincian sebagai berikut :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha J. - ITCC Support"},
         {"id": "esc-2", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Network", "title": "Network - X16 KCP Manggarai Barat Labuan Bajo", "target": "@ODD-NETWORK OPERATION", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-NETWORK OPERATION\n\nDapat kami infokan bahwa layanan di X16 KCP Manggarai Barat Labuan Bajo pada Pukul 9:35:28 AM terpantau DOWN dengan rincian sebagai \n\nX16 KCP Manggarai Barat Labuan Bajo\nSDWAN 2 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 9:33:29 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 9:32:18 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 9:31:43 AM\tdown\t\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 9:31:33 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 9:31:28 AM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "esc-3", "status": "ESCALATED", "source": "Eka 2.txt", "category": "URL Monitoring", "title": "URL Monitoring (App) - DC-RPT-200.22 Critical", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausa - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 8:12:00 PM masih terdapat alert dengan rincian:\n\nHealth of DC-RPT-200.22 is critical.\nRoot Cause :\n1. AdminServer is down\n2. WLS_REPORTS is down\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusa - ITCC Support Lead"},
-        {"id": "esc-4", "status": "ESCALATED", "source": "Eka 2.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-RPT-200.23 Critical", "target": "@ODD-DC/DRC SYSTEM SERVER", "pic": "Ausa - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul 6:04:16 PM masih terdapat alert pada Health of DC-RPT-200.23 is critical. dengan rincian:\n\nHealth of DC-RPT-200.23 is critical.\nRoot Cause :\n1. WLS_REPORTS is down\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusa - ITCC Support Lead"},
+        {"id": "esc-3", "status": "ESCALATED", "source": "Eka 2.txt", "category": "URL Monitoring", "title": "URL Monitoring (App) - DC-RPT-200.22 Critical", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausha J. - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 8:12:00 PM masih terdapat alert dengan rincian:\n\nHealth of DC-RPT-200.22 is critical.\nRoot Cause :\n1. AdminServer is down\n2. WLS_REPORTS is down\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha J. - ITCC Support Lead"},
+        {"id": "esc-4", "status": "ESCALATED", "source": "Eka 2.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-RPT-200.23 Critical", "target": "@ODD-DC/DRC SYSTEM SERVER", "pic": "Ausha J. - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul 6:04:16 PM masih terdapat alert pada Health of DC-RPT-200.23 is critical. dengan rincian:\n\nHealth of DC-RPT-200.23 is critical.\nRoot Cause :\n1. WLS_REPORTS is down\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha J. - ITCC Support Lead"},
         {"id": "esc-5", "status": "ESCALATED", "source": "Eka 2.txt", "category": "AppMan / Server", "title": "Gamas Server & Storage DB AppMan (Multi Server & URL)", "target": "@ODD-DC/DRC SYSTEM SERVER", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul 7:44:09 AM  Masih terjadi Gamas ( Gangguan Massal) pada DB AppMan  . dengan rincian:\n\t\n\t  Health of DC-ECHANNEL-78 is critical\tDC-ECHANNEL-78\tLinux Linux\tNone\tNov 13, 2026 2:25 PM\n\t  Health of DC-ANTRIAN-74 is critical\tDC-ANTRIAN-74\tLinux Linux\tNone\tNov 13, 2026 1:26 PM\n\t  Resource PLKK is down\tPLKK\tUrlMonitor UrlMonitor\t\t\t\tNone\tNov 10, 2026 9:21 PM\n\t  Resource LAPAKASIK ONLINE is down\tLAPAKASIK ONLINE\tUrlMonitor UrlMonitor\tNone\tOct 23, 2026 11:12 PM\n\t  Resource ELEARNING is down\tELEARNING\tUrlMonitor UrlMonitor\tNone\tOct 23, 2026 10:57 PM\n\t  Health of DRC-WSAXIS-82 is critical\tDRC-WSAXIS-82\tLinux Linux\tNone\tOct 23, 2026 10:12 PM\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "esc-6", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Pengkinian Failure Rate 77.18%", "target": "@ODD-APPLICATION OPERATION", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 6:15 AM terdapat alert pada overview service (JMO-Pengkinian) pada 5 menit terakhir dengan rincian:\nFailure Rate Overview : 77.18%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
+        {"id": "esc-6", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Pengkinian Failure Rate 77.18%", "target": "@ODD-APPLICATION OPERATION", "pic": "A. Baihaqi - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 6:15 AM terdapat alert pada overview service (JMO-Pengkinian) pada 5 menit terakhir dengan rincian:\nFailure Rate Overview : 77.18%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nA. Baihaqi - ITCC Support"},
         {"id": "esc-7", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "Elastic wslhk2 - Source WWW 100.00% (Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 07:50:23 PM Aplikasi Elastic menunjukkan WWW dengan persentase\n100.00% terpantau masih warna merah dengan rincian sebagai berikut:\n\n[wslhk2] Failure Count by Channel[wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t3\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "esc-8", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "Gamas Elastic wslhk2 (8 Channel)", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausha - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada pukul 00:51 Masih terjadi Gamas (Gangguan Massal) pada wslhk2 dengan rincian sebagai berikut :\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t0\t3\t100.00%\nBRIDISB\t1\t35\t100.00%\nFINNET\t27\t36\t100.00%\nJMO\t0\t1\t100.00%\nNAGARI\t1\t2\t100.00%\nTOKOPEDIA\t1\t24\t100.00%\nWWW\t0\t12\t100.00%\nWWWDISB\t0\t1\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha - ITCC Support"},
-        {"id": "esc-9", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "jmo_facematch 1% Baseline (235.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 20:09 PM Aplikasi Elastic masih menunjukkan jmo_facematch 5% Baseline dengan persentase 235.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "esc-10", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "email_otp_failure 10% Baseline (100.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 08:28 AM Aplikasi Elastic menunjukkan email_otp_failure 10% Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "esc-11", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "jmo_login 5% Baseline / sms_otp_failure(internal) 1% Baseline", "target": "@ODD-APPLICATION OPERATION", "pic": "Sigit - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 14:42 PM Aplikasi Elastic masih menunjukkan sms_otp_failure(internal) 1% Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSigit - ITCC Support Lead"},
-        {"id": "esc-12", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "sms_otp_failure (eksternal) 10% Baseline (100.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Marchel - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 1:31 AM Aplikasi Elastic menunjukkan  email_otp_failure 10%  Baseline Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nMarchel - ITCC Support Lead"},
-        {"id": "esc-13", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Cloudera", "title": "Cloudera HDFS - DataNode Healthy 90.00% (< 95% Threshold)", "target": "@ODD-DC/DRC SYSTEM SERVER", "pic": "Ade - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul 10:01 AM terdapat alert pada Cloudera HDFS dengan rincian:\n\nHealthy DataNode: 9. Concerning DataNode: 1. Total DataNode: 10. Percent healthy: 90.00%. Percent healthy or concerning: 100.00%. Warning threshold: 95.00%.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAde - ITCC Support Lead"},
-        {"id": "res-1", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Network", "title": "Network - N31 KCP Trenggalek Soekarno Hatta (UP)", "target": "IT Specialist Support", "pic": "Agung- ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan, \n\nDapat kami infokan bahwa layanan N31 KCP Trenggalek Soekarno Hatta pada pukul  10:35:39 AM sudah terpantau sudah UP dengan rincian sebagai berikut :\n\nN31 KCP Trenggalek Soekarno Hatta\nSDWAN 2 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 10:36:44 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:34 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:29 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:19 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:35:39 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n\nRegards,\nAgung- ITCC Support Lead"},
-        {"id": "res-2", "status": "RESOLVED", "source": "Eka 3.txt", "category": "URL Monitoring", "title": "URL Monitoring (App) - Health of EPS Clear (UP)", "target": "IT Specialist Support", "pic": "Ausa - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:15:13 PM terpantau up dengan rincian:\n\nHealth of EPS is clear.\nRoot Cause :\n1. Availability of EPS is up\n2. Response Time 193 < 65000 ms (threshold).\n\nRegards,\nAusa - ITCC Support Lead"},
-        {"id": "res-3", "status": "RESOLVED", "source": "Eka 3.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-M12-HA-NODE2 Clear (Hijau)", "target": "IT Specialist Support", "pic": "Ausa - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa Health of DC-M12-HA-NODE2 is clear.  pada Pukul 3:04:30 PM sudah terpantau Hijau dengan rincian:\n\n\tHealth of DC-M12-HA-NODE2 is clear.\nRoot Cause :\n1. Data Collection Successful\n2. DC-M12-HA-NODE2 is up\n3. Physical Memory Utilization 48 < 90 % (threshold).\n4. CPU Utilization 3 < 70 % (threshold).\n5. Run Queue 0 < 60 (threshold).\n6. 172.28.202.72:DiskUtilization-/grid --> Disk Utilization 86 < 90 % (threshold).\n7. 172.28.202.72:DiskUtilization-/system/contract --> Disk Utilization 0 < 70 % (threshold).\n8. 172.28.202.72:DiskUtilization-/dev/fd --> Disk Utilization 0 < 70 % (threshold).\n9. 172.28.202.72:DiskUtilization-/dev --> Disk Utilization 0 < 70 % (threshold).\n10. 172.28.202.72:DiskUtilization-/oracle --> Disk Utilization 66 < 80 % (threshold).\n11. 172.28.202.72:DiskUtilization-/export --> Disk Utilization 1 < 70 % (threshold).\n12. 172.28.202.72:DiskUtilization-/backup2 --> Disk Utilization 73 < 80 % (threshold).\n13. 172.28.202.72:DiskUtilization-/proc --> Disk Utilization 0 < 70 % (threshold).\n14. 172.28.202.72:DiskUtilization-/export/home --> Disk Utilization 9 < 70 % (threshold).\n15. 172.28.202.72:DiskUtilization-/system/zones --> Disk Utilization 1 < 70 % (threshold).\n16. 172.28.202.72:DiskUtilization-/devices --> Disk Utilization 0 < 70 % (threshold).\n17. 172.28.202.72:DiskUtilization-/system/object --> Disk Utilization 0 < 70 % (threshold).\n18. 172.28.202.72:DiskUtilization-/etc/dfs/sharetab --> Disk Utilization 0 < 70 % (threshold).\n19. 172.28.202.72:DiskUtilization-/export/home/sysadmin --> Disk Utilization 1 < 70 % (threshold).\n20. 172.28.202.72:DiskUtilization-/export/home/eisadmin --> Disk Utilization 1 < 70 % (threshold).\n21. 172.28.202.72:DiskUtilization-/etc/mnttab --> Disk Utilization 0 < 70 % (threshold).\n22. 172.28.202.72:DiskUtilization-/export/home/oracle --> Disk Utilization 1 < 70 % (threshold).\n23. 172.28.202.72:DiskUtilization-/system/volatile --> Disk Utilization 1 < 70 % (threshold).\n24. 172.28.202.72:DiskUtilization-/tmp --> Disk Utilization 1 < 70 % (threshold).\n25. 172.28.202.72:DiskUtilization-/rpool --> Disk Utilization 1 < 70 % (threshold).\n26. 172.28.202.72:DiskUtilization-/export/home/grid --> Disk Utilization 1 < 70 % (threshold).\n27. 172.28.202.72:DiskUtilization-/ --> Disk Utilization 2 < 70 % (threshold).21. NodeManager --> The Process is running\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusa - ITCC Support Lead"},
+        {"id": "esc-8", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "Gamas Elastic wslhk2 (8 Channel)", "target": "@ODD-APPLICATION OPERATION", "pic": "Ausha J. - ITCC Support", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada pukul 00:51 Masih terjadi Gamas (Gangguan Massal) pada wslhk2 dengan rincian sebagai berikut :\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t0\t3\t100.00%\nBRIDISB\t1\t35\t100.00%\nFINNET\t27\t36\t100.00%\nJMO\t0\t1\t100.00%\nNAGARI\t1\t2\t100.00%\nTOKOPEDIA\t1\t24\t100.00%\nWWW\t0\t12\t100.00%\nWWWDISB\t0\t1\t100.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha J. - ITCC Support"},
+        {"id": "esc-9", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "jmo_facematch 1% Baseline (235.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "A. Baihaqi - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 20:09 PM Aplikasi Elastic masih menunjukkan jmo_facematch 5% Baseline dengan persentase 235.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nA. Baihaqi - ITCC Support Lead"},
+        {"id": "esc-10", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "email_otp_failure 10% Baseline (100.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "A. Baihaqi - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 08:28 AM Aplikasi Elastic menunjukkan email_otp_failure 10% Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nA. Baihaqi - ITCC Support Lead"},
+        {"id": "esc-11", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "jmo_login 5% Baseline / sms_otp_failure(internal) 1% Baseline", "target": "@ODD-APPLICATION OPERATION", "pic": "Sigit Febrianto - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 14:42 PM Aplikasi Elastic masih menunjukkan sms_otp_failure(internal) 1% Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSigit Febrianto - ITCC Support Lead"},
+        {"id": "esc-12", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Elastic", "title": "sms_otp_failure (eksternal) 10% Baseline (100.00% Merah)", "target": "@ODD-APPLICATION OPERATION", "pic": "Marcelino M. - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul 1:31 AM Aplikasi Elastic menunjukkan  email_otp_failure 10%  Baseline Baseline dengan persentase 100.00% dengan warna merah.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nMarcelino M. - ITCC Support Lead"},
+        {"id": "esc-13", "status": "ESCALATED", "source": "Eka 2.txt", "category": "Cloudera", "title": "Cloudera HDFS - DataNode Healthy 90.00% (< 95% Threshold)", "target": "@ODD-DC/DRC SYSTEM SERVER", "pic": "Ade Jumanta - ITCC Support Lead", "note": "", "content": "Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul 10:01 AM terdapat alert pada Cloudera HDFS dengan rincian:\n\nHealthy DataNode: 9. Concerning DataNode: 1. Total DataNode: 10. Percent healthy: 90.00%. Percent healthy or concerning: 100.00%. Warning threshold: 95.00%.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAde Jumanta - ITCC Support Lead"},
+        {"id": "res-1", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Network", "title": "Network - N31 KCP Trenggalek Soekarno Hatta (UP)", "target": "IT Specialist Support", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan, \n\nDapat kami infokan bahwa layanan N31 KCP Trenggalek Soekarno Hatta pada pukul  10:35:39 AM sudah terpantau sudah UP dengan rincian sebagai berikut :\n\nN31 KCP Trenggalek Soekarno Hatta\nSDWAN 2 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 10:36:44 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:34 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:29 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:36:19 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 10:35:39 AM\tup\twarning\tNormal ( 0s )\tNormal ( 0% )\n\nRegards,\nAgung - ITCC Support Lead"},
+        {"id": "res-2", "status": "RESOLVED", "source": "Eka 3.txt", "category": "URL Monitoring", "title": "URL Monitoring (App) - Health of EPS Clear (UP)", "target": "IT Specialist Support", "pic": "Ausha J. - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 10:15:13 PM terpantau up dengan rincian:\n\nHealth of EPS is clear.\nRoot Cause :\n1. Availability of EPS is up\n2. Response Time 193 < 65000 ms (threshold).\n\nRegards,\nAusha J. - ITCC Support Lead"},
+        {"id": "res-3", "status": "RESOLVED", "source": "Eka 3.txt", "category": "AppMan / Server", "title": "Server & Storage DB AppMan - DC-M12-HA-NODE2 Clear (Hijau)", "target": "IT Specialist Support", "pic": "Ausha J. - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa Health of DC-M12-HA-NODE2 is clear.  pada Pukul 3:04:30 PM sudah terpantau Hijau dengan rincian:\n\n\tHealth of DC-M12-HA-NODE2 is clear.\nRoot Cause :\n1. Data Collection Successful\n2. DC-M12-HA-NODE2 is up\n3. Physical Memory Utilization 48 < 90 % (threshold).\n4. CPU Utilization 3 < 70 % (threshold).\n5. Run Queue 0 < 60 (threshold).\n6. 172.28.202.72:DiskUtilization-/grid --> Disk Utilization 86 < 90 % (threshold).\n7. 172.28.202.72:DiskUtilization-/system/contract --> Disk Utilization 0 < 70 % (threshold).\n8. 172.28.202.72:DiskUtilization-/dev/fd --> Disk Utilization 0 < 70 % (threshold).\n9. 172.28.202.72:DiskUtilization-/dev --> Disk Utilization 0 < 70 % (threshold).\n10. 172.28.202.72:DiskUtilization-/oracle --> Disk Utilization 66 < 80 % (threshold).\n11. 172.28.202.72:DiskUtilization-/export --> Disk Utilization 1 < 70 % (threshold).\n12. 172.28.202.72:DiskUtilization-/backup2 --> Disk Utilization 73 < 80 % (threshold).\n13. 172.28.202.72:DiskUtilization-/proc --> Disk Utilization 0 < 70 % (threshold).\n14. 172.28.202.72:DiskUtilization-/export/home --> Disk Utilization 9 < 70 % (threshold).\n15. 172.28.202.72:DiskUtilization-/system/zones --> Disk Utilization 1 < 70 % (threshold).\n16. 172.28.202.72:DiskUtilization-/devices --> Disk Utilization 0 < 70 % (threshold).\n17. 172.28.202.72:DiskUtilization-/system/object --> Disk Utilization 0 < 70 % (threshold).\n18. 172.28.202.72:DiskUtilization-/etc/dfs/sharetab --> Disk Utilization 0 < 70 % (threshold).\n19. 172.28.202.72:DiskUtilization-/export/home/sysadmin --> Disk Utilization 1 < 70 % (threshold).\n20. 172.28.202.72:DiskUtilization-/export/home/eisadmin --> Disk Utilization 1 < 70 % (threshold).\n21. 172.28.202.72:DiskUtilization-/etc/mnttab --> Disk Utilization 0 < 70 % (threshold).\n22. 172.28.202.72:DiskUtilization-/export/home/oracle --> Disk Utilization 1 < 70 % (threshold).\n23. 172.28.202.72:DiskUtilization-/system/volatile --> Disk Utilization 1 < 70 % (threshold).\n24. 172.28.202.72:DiskUtilization-/tmp --> Disk Utilization 1 < 70 % (threshold).\n25. 172.28.202.72:DiskUtilization-/rpool --> Disk Utilization 1 < 70 % (threshold).\n26. 172.28.202.72:DiskUtilization-/export/home/grid --> Disk Utilization 1 < 70 % (threshold).\n27. 172.28.202.72:DiskUtilization-/ --> Disk Utilization 2 < 70 % (threshold).21. NodeManager --> The Process is running\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nAusha J. - ITCC Support Lead"},
         {"id": "res-4", "status": "RESOLVED", "source": "Eka 3.txt", "category": "AppMan / Server", "title": "Gamas Server & Storage DB AppMan - Selesai (9 Server Clear)", "target": "IT Specialist Support", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 7:44:09 AM Gamas ( Gangguan Massal) Sudah selesai pada DB AppMan  . dengan rincian:\n\t\n\t  Health of DRC-ECHANNEL-97 is clear\tDRC-ECHANNEL-97\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-ECHANNEL-76 is clear\tDC-ECHANNEL-76\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-SMILE-PHP8-01 is clear\tDC-SMILE-PHP8-01\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-ECHA-BSU-162 is clear\tDC-ECHA-BSU-162\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-ECHANNEL-97 is clear\tDC-ECHANNEL-97\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-ECHA-BSU-167 is clear\tDC-ECHA-BSU-167\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DRC-DOCKER-OS-252 is clear\tDRC-DOCKER-OS-252\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-BSU-140 is clear\tDC-BSU-140\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\t  Health of DC-SMILE-PHP8-12 is clear\tDC-SMILE-PHP8-12\tLinux Linux\tNone\tNov 13, 2026 6:21 AM\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "res-5", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Kartu Digital Failure Rate 1.01%", "target": "IT Specialist Support", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan\n\nDapat kami infokan bahwa pada Pukul 12:20 AM  pada overview service (JMO-Kartu Digital) pada 15 menit terakhir dengan rincian:\nFailure Rate : 1.01%\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
+        {"id": "res-5", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Dynatrace", "title": "Dynatrace JMO - Kartu Digital Failure Rate 1.01%", "target": "IT Specialist Support", "pic": "Samuel S. - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan\n\nDapat kami infokan bahwa pada Pukul 12:20 AM  pada overview service (JMO-Kartu Digital) pada 15 menit terakhir dengan rincian:\nFailure Rate : 1.01%\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSamuel S. - ITCC Support"},
         {"id": "res-6", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "Elastic wslhk2 - Source WWW Sudah UP (0.00%)", "target": "IT Specialist Support", "pic": "Agung - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 20:02:21  terpantau sudah UP pada Source WWW dengan rincian sebagai berikut:\n\n[wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t1\t0.00%\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terima kasih.\n\nRegards,\nAgung - ITCC Support Lead"},
-        {"id": "res-7", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "Gamas Elastic wslhk2 - Sudah Selesai (0.00% Semua Channel)", "target": "IT Specialist Support", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 09:51  Gamas (Gangguan Massal) sudah selesai pada wslhk2 dengan rincian sebagai berikut :\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t0\t0\t0.00%\nBRIDISB\t0\t0\t0.00%\nCIMBNIAGA\t0\t0\t0.00%\nDIY\t1\t0\t0.00%\nFINNET\t24\t0\t0.00%\nGRAB\t0\t0\t0.00%\nJMO\t10\t0\t0.00%\nMANDIRI\t1\t0\t0.00%\nTOKOPEDIA\t0\t0\t0.00%\nWWW\t0\t0\t0.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "res-8", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "Elastic itcc1&30 - JSAGEN CIMBNIAGA 0.00% (Hijau)", "target": "IT Specialist Support", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 1:30:48 AM Aplikasi Elastic menunjukkan JSAGEN CIMBNIAGA 0.00% dengan Warna Hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "res-9", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "jmo_facematch 1% Baseline / jmo_login Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "RAma - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 09:46 PM Aplikasi Elastic menunjukkan jmo_login Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRAma - ITCC Support Lead"},
-        {"id": "res-10", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "email_otp_failure 10% Baseline / jmo_facematch5% (9.00% Hijau)", "target": "IT Specialist Support", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 14:50 PM Aplikasi Elastic menunjukkan jmo_facematch5% (5% Baseline) dengan persentase 9.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nRama - ITCC Support Lead"},
-        {"id": "res-11", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "jmo_login 5% Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 8:28 AM Aplikasi Elastic menunjukkan jmo_login 5% Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
-        {"id": "res-12", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "sms otp (internal) 1% Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 4:50 AM Aplikasi Elastic menunjukkan sms otp failure (internal) 1% Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
-        {"id": "res-13", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "sms otp (eksternal) 1% / 10% Baseline (35.00% Kuning)", "target": "IT Specialist Support", "pic": "Bariq - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 7:15 AM Aplikasi Elastic menunjukkan sms otp failure (eksternal) 10% Baseline dengan persentase 35.00% dengan warna kuning.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nBariq - ITCC Support"},
-        {"id": "res-14", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Cloudera", "title": "Cloudera - HOST_CLOCK_OFFSET Good (cldr-worker07)", "target": "IT Specialist Support", "pic": "Ausha - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan pada pukul 11:45:42 PM bahwa layanan Cloudera Manager (cldr-worker07.bpjsketenagakerjaan.go.id) terpantau sudah normal kembali dengan alert:\n\t\nClock Offset Good\n1 Became Good\nThe health test result for HOST_CLOCK_OFFSET has become good: The host's clock is offset 0 second(s) from its NTP server.\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAusha - ITCC Support Lead"},
-        {"id": "res-15", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Trend Vision", "title": "Trend Vision One - Terpantau Hijau (64.3 Medium Risk)", "target": "IT Specialist Support", "pic": "Rama - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 13:24 AM sudah terpantau hijau pada layar Trend vision one dengan rincian:\n\nAngka pada Executive Dashboard 64.3 ( Medium Risk)\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\nRama - ITCC Support Lead"}
+        {"id": "res-7", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "Gamas Elastic wslhk2 - Sudah Selesai (0.00% Semua Channel)", "target": "IT Specialist Support", "pic": "A. Baihaqi - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 09:51  Gamas (Gangguan Massal) sudah selesai pada wslhk2 dengan rincian sebagai berikut :\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nBNI\t0\t0\t0.00%\nBRIDISB\t0\t0\t0.00%\nCIMBNIAGA\t0\t0\t0.00%\nDIY\t1\t0\t0.00%\nFINNET\t24\t0\t0.00%\nGRAB\t0\t0\t0.00%\nJMO\t10\t0\t0.00%\nMANDIRI\t1\t0\t0.00%\nTOKOPEDIA\t0\t0\t0.00%\nWWW\t0\t0\t0.00%\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nA. Baihaqi - ITCC Support Lead"},
+        {"id": "res-8", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "Elastic itcc1&30 - JSAGEN CIMBNIAGA 0.00% (Hijau)", "target": "IT Specialist Support", "pic": "A. Baihaqi - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 1:30:48 AM Aplikasi Elastic menunjukkan JSAGEN CIMBNIAGA 0.00% dengan Warna Hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nA. Baihaqi - ITCC Support Lead"},
+        {"id": "res-9", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "jmo_facematch 1% Baseline / jmo_login Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "A. Baihaqi - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 09:46 PM Aplikasi Elastic menunjukkan jmo_login Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nA. Baihaqi - ITCC Support Lead"},
+        {"id": "res-10", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "email_otp_failure 10% Baseline / jmo_facematch5% (9.00% Hijau)", "target": "IT Specialist Support", "pic": "A. Baihaqi - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 14:50 PM Aplikasi Elastic menunjukkan jmo_facematch5% (5% Baseline) dengan persentase 9.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nA. Baihaqi - ITCC Support Lead"},
+        {"id": "res-11", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "jmo_login 5% Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "Samuel S. - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 8:28 AM Aplikasi Elastic menunjukkan jmo_login 5% Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSamuel S. - ITCC Support"},
+        {"id": "res-12", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "sms otp (internal) 1% Baseline (0.00% Hijau)", "target": "IT Specialist Support", "pic": "Samuel S. - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 4:50 AM Aplikasi Elastic menunjukkan sms otp failure (internal) 1% Baseline dengan persentase 0.00% dengan warna hijau.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSamuel S. - ITCC Support"},
+        {"id": "res-13", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Elastic", "title": "sms otp (eksternal) 1% / 10% Baseline (35.00% Kuning)", "target": "IT Specialist Support", "pic": "Samuel S. - ITCC Support", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 7:15 AM Aplikasi Elastic menunjukkan sms otp failure (eksternal) 10% Baseline dengan persentase 35.00% dengan warna kuning.\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nSamuel S. - ITCC Support"},
+        {"id": "res-14", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Cloudera", "title": "Cloudera - HOST_CLOCK_OFFSET Good (cldr-worker07)", "target": "IT Specialist Support", "pic": "Ausha J. - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan pada pukul 11:45:42 PM bahwa layanan Cloudera Manager (cldr-worker07.bpjsketenagakerjaan.go.id) terpantau sudah normal kembali dengan alert:\n\t\nClock Offset Good\n1 Became Good\nThe health test result for HOST_CLOCK_OFFSET has become good: The host's clock is offset 0 second(s) from its NTP server.\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\nAusha J. - ITCC Support Lead"},
+        {"id": "res-15", "status": "RESOLVED", "source": "Eka 3.txt", "category": "Trend Vision", "title": "Trend Vision One - Terpantau Hijau (64.3 Medium Risk)", "target": "IT Specialist Support", "pic": "A. Baihaqi - ITCC Support Lead", "note": "", "content": "Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul 13:24 AM sudah terpantau hijau pada layar Trend vision one dengan rincian:\n\nAngka pada Executive Dashboard 64.3 ( Medium Risk)\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\nA. Baihaqi - ITCC Support Lead"}
       ]
     };
 
     const SAMPLE_LOGS = {
       network: `001 Kacab Ternate\nSDWAN 3 Mbps\nDate time\tStatus\tSub Status\tResponse Time\tCPU Usage\n11/28/2026, 2:59:45 PM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 2:59:41 PM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 2:59:31 PM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 2:59:30 PM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )\n11/28/2026, 2:59:25 PM\tdown\tcritical\tNormal ( 0s )\tNormal ( 0% )`,
-      server: `Health of DC-RPT-200.23 is critical.\nRoot Cause :\n1. WLS_REPORTS is down`,
-      url: `Health of EPS is critical.\nRoot Cause :\n1. Response Time 127872 > 65000 ms (threshold).`,
+      server: `Dec 7, 2026 9:00:12 AM\tHealth of DC-M12-HA-NODE1 is critical.\nRoot Cause :\n1. dcrac01.bpjsketenagakerjaan.go.id.:DiskUtilization-/backup --> Disk Utilization 96 > 95 % (threshold).`,
+      url: `Dec 7, 2026 9:05:10 AM\tHealth of EPS is critical.\nRoot Cause :\n1. Response Time 127872 > 65000 ms (threshold).`,
       elastic: `[wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t2\t100.00%`,
       dynatrace: `overview service (JMO-Pengkinian)\nFailure Rate : 51.02%`
     };
@@ -1004,7 +1021,18 @@
     let genCategory = 'AUTO'; // AUTO, Network, AppMan / Server, URL Monitoring, Elastic, Cloudera, Dynatrace, Trend Vision
     let genRawInput = SAMPLE_LOGS.network;
     let genCustomTime = '';
-    let genPic = localStorage.getItem('itcc_selected_pic') || 'Eka - ITCC Support';
+
+    const savedRole = localStorage.getItem('itcc_selected_role');
+    let genRole = (savedRole && DATA.pic_roles[savedRole]) ? savedRole : 'ITCC Support';
+
+    const savedPicName = localStorage.getItem('itcc_selected_pic_name');
+    let genPicName = (savedPicName && DATA.pic_roles[genRole].includes(savedPicName))
+      ? savedPicName
+      : DATA.pic_roles[genRole][0];
+
+    function getFullPicSignature() {
+      return `${genPicName} - ${genRole}`;
+    }
 
     const CATEGORIES = [
       'Semua',
@@ -1052,7 +1080,6 @@
 
     // ==================== AUTO PARSER ENGINE ====================
     function detectCategory(raw) {
-      const lower = raw.toLowerCase();
       if (/sdwan|kacab|kcp|kanwil|date time\s+status|response time\s+cpu usage/i.test(raw)) {
         return 'Network';
       }
@@ -1081,12 +1108,18 @@
     }
 
     function extractTimestamps(raw) {
-      // Match patterns like "11/28/2026, 2:59:45 PM" or "23:03:00 PM" or "00:35"
-      const fullMatches = [...raw.matchAll(/\d{1,2}\/\d{1,2}\/\d{2,4},?\s+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)/gi)];
-      if (fullMatches.length > 0) {
+      const numericDateMatches = [...raw.matchAll(/\d{1,2}\/\d{1,2}\/\d{2,4},?\s+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)/gi)];
+      if (numericDateMatches.length > 0) {
         return {
-          latest: fullMatches[0][1].trim(),
-          earliest: fullMatches[fullMatches.length - 1][1].trim()
+          latest: numericDateMatches[0][1].trim(),
+          earliest: numericDateMatches[numericDateMatches.length - 1][1].trim()
+        };
+      }
+      const monthDateMatches = [...raw.matchAll(/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{2,4}\s+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)/gi)];
+      if (monthDateMatches.length > 0) {
+        return {
+          latest: monthDateMatches[0][1].trim(),
+          earliest: monthDateMatches[monthDateMatches.length - 1][1].trim()
         };
       }
       const timeOnly = [...raw.matchAll(/\b(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)\b/gi)];
@@ -1100,6 +1133,50 @@
       const pad = n => String(n).padStart(2, '0');
       const fallback = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
       return { latest: fallback, earliest: fallback };
+    }
+
+    function stripAppManLeadingTimestamps(raw) {
+      const dateTimePrefixRegex = /^\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{2,4}|\d{1,2}\/\d{1,2}\/\d{2,4}),?\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?\s*/i;
+      const timeOnlyPrefixRegex = /^\s*\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?\s*/i;
+
+      return raw
+        .split(/\r?\n/)
+        .map(line => line.replace(dateTimePrefixRegex, '').replace(timeOnlyPrefixRegex, '').trim())
+        .filter(Boolean)
+        .join('\n');
+    }
+
+    function addOneMinuteToTime(timeStr) {
+      const m = String(timeStr).trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+      if (!m) return timeStr;
+
+      const rawHourStr = m[1];
+      let hour = parseInt(rawHourStr, 10);
+      let minute = parseInt(m[2], 10);
+      const secPart = m[3] !== undefined ? `:${m[3]}` : '';
+      let meridiem = m[4] ? m[4].toUpperCase() : '';
+
+      minute += 1;
+      if (minute >= 60) {
+        minute = 0;
+        if (meridiem) {
+          if (hour === 11) {
+            hour = 12;
+            meridiem = meridiem === 'AM' ? 'PM' : 'AM';
+          } else if (hour === 12) {
+            hour = 1;
+          } else {
+            hour += 1;
+          }
+        } else {
+          hour = (hour + 1) % 24;
+        }
+      }
+
+      const hourFormatted = rawHourStr.length === 2 ? String(hour).padStart(2, '0') : String(hour);
+      const minFormatted = String(minute).padStart(2, '0');
+      const merFormatted = meridiem ? ` ${meridiem}` : '';
+      return `${hourFormatted}:${minFormatted}${secPart}${merFormatted}`;
     }
 
     function generateReport(rawText, status, catOverride, customTime, pic) {
@@ -1117,14 +1194,14 @@
 
       const category = catOverride === 'AUTO' ? detectCategory(trimmed) : catOverride;
       const times = extractTimestamps(trimmed);
-      const activeTime = customTime.trim() || times.earliest;
+      const baseTime = customTime.trim() || times.earliest;
+      const activeTime = status === 'ESCALATED' ? addOneMinuteToTime(baseTime) : baseTime;
       const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
       let subject = '';
       let body = '';
 
       if (category === 'Network') {
-        // First meaningful line is site name (e.g. "001 Kacab Ternate")
         const siteLine = lines.find(l => !/^sdwan/i.test(l) && !/^date\s*time/i.test(l) && !/^\d{1,2}\/\d{1,2}\/\d{4}/i.test(l)) || lines[0];
 
         if (status === 'OPEN') {
@@ -1138,36 +1215,44 @@
           body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan ${siteLine} pada pukul ${activeTime} sudah terpantau UP dengan rincian sebagai berikut :\n\n${trimmed}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else if (category === 'URL Monitoring') {
-        const healthMatch = trimmed.match(/Health of\s+([^\n.]+?)\s+is\s+(critical|clear|down|up)/i);
-        const appName = healthMatch ? healthMatch[1].trim() : lines[0].replace(/\.$/, '');
+        const cleanDetail = stripAppManLeadingTimestamps(trimmed);
+        const cleanLines = cleanDetail.split(/\r?\n/).filter(Boolean);
+        const healthMatch = cleanDetail.match(/Health of\s+([^\n.]+?)\s+is\s+(critical|clear|down|up)/i);
+        const appName = healthMatch ? healthMatch[1].trim() : cleanLines[0].replace(/\.$/, '');
 
         if (status === 'OPEN') {
           subject = `Pelaporan URL Monitoring ${appName}`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada URL Monitoring ${appName} dengan rincian:\n\n${trimmed}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada URL Monitoring ${appName} dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else if (status === 'ESCALATED') {
           subject = `Eskalasi Pelaporan URL Monitoring ${appName}`;
-          body = `Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada URL Monitoring ${appName} dengan rincian:\n\n${trimmed}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada URL Monitoring ${appName} dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else {
           subject = `Pelaporan URL Monitoring ${appName} (Clear / UP)`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} layanan ${appName} terpantau sudah UP / Clear dengan rincian:\n\n${trimmed}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} layanan ${appName} terpantau sudah UP / Clear dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else if (category === 'AppMan / Server') {
         const healthMatches = [...trimmed.matchAll(/Health of\s+([^\s]+)\s+is\s+(critical|clear)/gi)];
         const isGamas = healthMatches.length > 1 || /gamas|linux linux/i.test(trimmed);
-        const serverTarget = healthMatches.length > 0 ? healthMatches[0][1] : lines[0];
+        const cleanDetail = isGamas ? trimmed : stripAppManLeadingTimestamps(trimmed);
+        const cleanLines = cleanDetail.split(/\r?\n/).filter(Boolean);
+        const serverTarget = healthMatches.length > 0 ? healthMatches[0][1] : cleanLines[0];
+        const healthLineMatch = cleanDetail.match(/Health of\s+[^\n.]+?\s+is\s+(?:critical|clear)\.?/i);
+        const healthStatusLine = healthLineMatch
+          ? (healthLineMatch[0].endsWith('.') ? healthLineMatch[0] : `${healthLineMatch[0]}.`)
+          : `Health of ${serverTarget} is ${status === 'RESOLVED' ? 'clear' : 'critical'}.`;
         const headline = isGamas
           ? `Gamas Server & Storage DB AppMan`
-          : `Health of ${serverTarget} is ${status === 'RESOLVED' ? 'clear' : 'critical'}.`;
+          : healthStatusLine;
 
         if (status === 'OPEN') {
           subject = `Pelaporan Server Storage ${headline}`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} ${isGamas ? 'terjadi Gamas (Gangguan Massal) pada DB AppMan' : `terdapat alert pada Health of ${serverTarget} is critical.`} dengan rincian:\n\n${trimmed}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} ${isGamas ? 'terjadi Gamas (Gangguan Massal) pada DB AppMan' : `terdapat alert pada ${healthStatusLine}`} dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else if (status === 'ESCALATED') {
           subject = `Eskalasi Pelaporan Server Storage ${headline}`;
-          body = `Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul ${activeTime} ${isGamas ? 'masih terjadi Gamas (Gangguan Massal) pada DB AppMan' : `masih terdapat alert pada Health of ${serverTarget} is critical.`} dengan rincian:\n\n${trimmed}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul ${activeTime} ${isGamas ? 'masih terjadi Gamas (Gangguan Massal) pada DB AppMan' : `masih terdapat alert pada ${healthStatusLine}`} dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else {
           subject = `Pelaporan Server Storage ${headline} (Hijau)`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} ${isGamas ? 'Gamas (Gangguan Massal) sudah selesai pada DB AppMan' : `Health of ${serverTarget} is clear. sudah terpantau Hijau`} dengan rincian:\n\n${trimmed}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} ${isGamas ? 'Gamas (Gangguan Massal) sudah selesai pada DB AppMan' : `${healthStatusLine} sudah terpantau Hijau`} dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else if (category === 'Cloudera') {
         if (status === 'OPEN') {
@@ -1220,7 +1305,6 @@
           body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul ${activeTime} ${isGamas ? `Gamas (Gangguan Massal) sudah selesai pada ${bracketMatch ? bracketMatch[1] : targetLabel}` : `terpantau sudah UP / Hijau pada ${detailTitle}`} dengan rincian sebagai berikut :\n\n${trimmed}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else {
-        // Trend Vision
         const scoreMatch = trimmed.match(/(\d+(?:\.\d+)?\s*\([^)]+\))/);
         const scoreStr = scoreMatch ? scoreMatch[1] : lines[0];
         if (status === 'OPEN') {
@@ -1288,7 +1372,7 @@
           key: 'ACCOUNTS',
           label: 'Akun & Tools',
           value: DATA.team_accounts.length + DATA.tool_credentials.length,
-          sub: '11 Tim ITCC & 5 Tools',
+          sub: '12 Tim ITCC & 5 Tools',
           badge: 'AKSES',
           badgeClass: 'badge-cat'
         }
@@ -1348,7 +1432,9 @@
     }
 
     function renderGeneratorView() {
-      const result = generateReport(genRawInput, genStatus, genCategory, genCustomTime, genPic);
+      const fullPic = getFullPicSignature();
+      const result = generateReport(genRawInput, genStatus, genCategory, genCustomTime, fullPic);
+      const roleMembers = DATA.pic_roles[genRole] || [];
 
       const html = `
         <div class="gen-grid">
@@ -1366,7 +1452,7 @@
                     🔴 OPEN
                   </button>
                   <button type="button" class="status-option ${genStatus === 'ESCALATED' ? 'active-ESCALATED' : ''}" onclick="setGenStatus('ESCALATED')">
-                    🟠 ESCALATED
+                    🟠 ESCALATED (+1m)
                   </button>
                   <button type="button" class="status-option ${genStatus === 'RESOLVED' ? 'active-RESOLVED' : ''}" onclick="setGenStatus('RESOLVED')">
                     🟢 RESOLVED
@@ -1374,7 +1460,7 @@
                 </div>
               </div>
 
-              <div class="form-row-2">
+              <div class="form-row-3">
                 <div>
                   <label class="form-label">Kategori Sistem</label>
                   <select class="select-ctrl" id="genCatSelect" onchange="setGenCategory(this.value)">
@@ -1389,9 +1475,17 @@
                   </select>
                 </div>
                 <div>
+                  <label class="form-label">Role / Jabatan</label>
+                  <select class="select-ctrl" id="genRoleSelect" onchange="setGenRole(this.value)">
+                    <option value="ITCC Support" ${genRole === 'ITCC Support' ? 'selected' : ''}>ITCC Support</option>
+                    <option value="ITCC Support Lead" ${genRole === 'ITCC Support Lead' ? 'selected' : ''}>ITCC Support Lead</option>
+                    <option value="Supervisor" ${genRole === 'Supervisor' ? 'selected' : ''}>Supervisor</option>
+                  </select>
+                </div>
+                <div>
                   <label class="form-label">PIC / Pengirim</label>
-                  <select class="select-ctrl" id="genPicSelect" onchange="setGenPic(this.value)">
-                    ${DATA.pic_list.map(p => `<option value="${escapeHtml(p)}" ${genPic === p ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                  <select class="select-ctrl" id="genPicSelect" onchange="setGenPicName(this.value)">
+                    ${roleMembers.map(name => `<option value="${escapeHtml(name)}" ${genPicName === name ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('')}
                   </select>
                 </div>
               </div>
@@ -1402,7 +1496,7 @@
                   <div class="sample-bar">
                     <span style="font-size:11px; color:var(--text-soft);">Contoh:</span>
                     <button type="button" class="sample-chip" onclick="loadSample('network')">Network Ternate</button>
-                    <button type="button" class="sample-chip" onclick="loadSample('server')">Server DC-RPT</button>
+                    <button type="button" class="sample-chip" onclick="loadSample('server')">Server DC-M12</button>
                     <button type="button" class="sample-chip" onclick="loadSample('url')">URL EPS</button>
                     <button type="button" class="sample-chip" onclick="loadSample('elastic')">Elastic wslhk2</button>
                   </div>
@@ -1410,20 +1504,20 @@
                 <textarea
                   id="genRawTextarea"
                   class="raw-textarea"
-                  placeholder="Tempelkan rincian alert di sini (contoh: 001 Kacab Ternate / SDWAN 3 Mbps / tabel PRTG...)"
+                  placeholder="Tempelkan rincian alert di sini (contoh: Dec 7, 2026 9:00:12 AM Health of DC-M12-HA-NODE1 is critical...)"
                   oninput="handleRawInput(this.value)"
                 >${escapeHtml(genRawInput)}</textarea>
               </div>
 
               <div class="form-row-2">
                 <div>
-                  <label class="form-label">Jam Kejadian (Otomatis dari Log)</label>
+                  <label class="form-label">Jam Kejadian ${genStatus === 'ESCALATED' ? '(Otomatis +1 Menit)' : '(Otomatis dari Log)'}</label>
                   <input
                     type="text"
                     id="genTimeInput"
                     class="input-ctrl"
                     value="${escapeHtml(genCustomTime)}"
-                    placeholder="Otomatis: ${escapeHtml(result.earliestTime || '-')}"
+                    placeholder="Otomatis: ${escapeHtml(result.detectedTime || '-')}"
                     oninput="handleTimeInput(this.value)"
                   />
                 </div>
@@ -1492,14 +1586,18 @@
       document.getElementById('mainContent').innerHTML = html;
     }
 
-    // Update output fields smoothly without losing cursor focus in textarea
     function refreshGeneratorOutputsOnly() {
-      const result = generateReport(genRawInput, genStatus, genCategory, genCustomTime, genPic);
+      const fullPic = getFullPicSignature();
+      const result = generateReport(genRawInput, genStatus, genCategory, genCustomTime, fullPic);
       const subjEl = document.getElementById('genSubjectOutput');
       const bodyEl = document.getElementById('genBodyOutput');
       const catSel = document.getElementById('genCatSelect');
+      const timeEl = document.getElementById('genTimeInput');
       if (subjEl) subjEl.value = result.subject;
       if (bodyEl) bodyEl.value = result.body;
+      if (timeEl && !genCustomTime) {
+        timeEl.placeholder = `Otomatis: ${result.detectedTime || '-'}`;
+      }
       if (catSel && genCategory === 'AUTO') {
         catSel.options[0].text = `✨ Deteksi Otomatis (${result.category})`;
       }
@@ -1509,10 +1607,10 @@
       genRawInput = val;
       genCustomTime = '';
       const timeEl = document.getElementById('genTimeInput');
-      const result = generateReport(genRawInput, genStatus, genCategory, genCustomTime, genPic);
+      const result = generateReport(genRawInput, genStatus, genCategory, genCustomTime, getFullPicSignature());
       if (timeEl) {
         timeEl.value = '';
-        timeEl.placeholder = `Otomatis: ${result.earliestTime || '-'}`;
+        timeEl.placeholder = `Otomatis: ${result.detectedTime || '-'}`;
       }
       refreshGeneratorOutputsOnly();
     }
@@ -1528,8 +1626,40 @@
       renderGeneratorView();
     }
 
+    function applyRoleForStatus(targetRole) {
+      genRole = targetRole;
+      localStorage.setItem('itcc_selected_role', targetRole);
+      const members = DATA.pic_roles[targetRole] || [];
+      const savedLeadName = localStorage.getItem('itcc_selected_lead_name');
+      const savedSupportName = localStorage.getItem('itcc_selected_support_name');
+
+      if (targetRole === 'ITCC Support Lead') {
+        if (members.includes(genPicName)) {
+          // pertahankan nama jika juga termasuk Lead
+        } else if (savedLeadName && members.includes(savedLeadName)) {
+          genPicName = savedLeadName;
+        } else {
+          genPicName = members[0] || '';
+        }
+      } else if (targetRole === 'ITCC Support') {
+        if (savedSupportName && members.includes(savedSupportName)) {
+          genPicName = savedSupportName;
+        } else if (!members.includes(genPicName)) {
+          genPicName = members[0] || '';
+        }
+      } else if (!members.includes(genPicName)) {
+        genPicName = members[0] || '';
+      }
+      localStorage.setItem('itcc_selected_pic_name', genPicName);
+    }
+
     function setGenStatus(st) {
       genStatus = st;
+      if (st === 'ESCALATED' || st === 'RESOLVED') {
+        applyRoleForStatus('ITCC Support Lead');
+      } else if (st === 'OPEN') {
+        applyRoleForStatus('ITCC Support');
+      }
       renderGeneratorView();
     }
 
@@ -1538,9 +1668,27 @@
       renderGeneratorView();
     }
 
-    function setGenPic(pic) {
-      genPic = pic;
-      localStorage.setItem('itcc_selected_pic', pic);
+    function setGenRole(role) {
+      genRole = role;
+      localStorage.setItem('itcc_selected_role', role);
+      const members = DATA.pic_roles[role] || [];
+      if (!members.includes(genPicName)) {
+        const key = role === 'ITCC Support Lead' ? 'itcc_selected_lead_name' : 'itcc_selected_support_name';
+        const remembered = localStorage.getItem(key);
+        genPicName = (remembered && members.includes(remembered)) ? remembered : (members[0] || '');
+        localStorage.setItem('itcc_selected_pic_name', genPicName);
+      }
+      renderGeneratorView();
+    }
+
+    function setGenPicName(name) {
+      genPicName = name;
+      localStorage.setItem('itcc_selected_pic_name', name);
+      if (genRole === 'ITCC Support Lead') {
+        localStorage.setItem('itcc_selected_lead_name', name);
+      } else if (genRole === 'ITCC Support') {
+        localStorage.setItem('itcc_selected_support_name', name);
+      }
       refreshGeneratorOutputsOnly();
     }
 
@@ -1579,6 +1727,10 @@
     }
 
     function renderAccountsView() {
+      const allEntries = Object.entries(DATA.pic_roles).flatMap(([role, names]) =>
+        names.map(name => ({ role, name, full: `${name} - ${role}` }))
+      );
+
       const html = `
         <div class="accounts-grid">
           <div class="panel-card">
@@ -1649,17 +1801,23 @@
 
             <div class="panel-card">
               <div class="panel-header">
-                <h2>📋 Daftar Personel / PIC (Eka 3.txt)</h2>
-                <span style="font-size:12px; color:var(--text-soft);">4 Personel</span>
+                <h2>📋 Daftar Personel / PIC</h2>
+                <span style="font-size:12px; color:var(--text-soft);">${allEntries.length} Personel</span>
               </div>
-              <div class="personnel-list">
-                ${DATA.additional_personnel.map(person => `
-                  <div class="person-chip">
-                    <span>👤 ${escapeHtml(person)}</span>
-                    <button class="btn" style="padding:3px 8px; font-size:11px;" onclick="copyText('${person}', 'Nama ${person} disalin!')">Salin</button>
-                  </div>
-                `).join('')}
-              </div>
+              ${Object.entries(DATA.pic_roles).map(([role, names]) => `
+                <div class="role-section-title">${escapeHtml(role)} (${names.length})</div>
+                <div class="personnel-list">
+                  ${names.map(name => {
+                    const label = `${name} - ${role}`;
+                    return `
+                      <div class="person-chip">
+                        <span>👤 ${escapeHtml(name)}</span>
+                        <button class="btn" style="padding:3px 8px; font-size:11px;" onclick="copyText('${escapeHtml(label)}', 'PIC ${escapeHtml(label)} disalin!')">Salin</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `).join('')}
             </div>
           </div>
         </div>
