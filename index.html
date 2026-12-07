@@ -71,6 +71,9 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -154,9 +157,11 @@
 
     /* Container */
     .container {
+      width: 100%;
       max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 24px 60px;
+      padding: 20px 24px 36px;
+      flex: 1;
     }
 
     /* Summary Cards */
@@ -840,6 +845,22 @@
       color: var(--text-soft);
     }
 
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-soft);
+      text-align: center;
+      padding: 16px 24px;
+      font-size: 13px;
+      margin-top: auto;
+    }
+
+    .footer strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -899,6 +920,10 @@
     <!-- Main Dynamic Content -->
     <section id="mainContent"></section>
   </main>
+
+  <footer class="footer">
+    Credit by <strong>Eka Ari Prayoga</strong> &amp; <strong>Syahreza Dwi Mahardika</strong>
+  </footer>
 
   <div class="toast" id="toast">Tersalin ke clipboard!</div>
 
