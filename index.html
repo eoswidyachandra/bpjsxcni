@@ -973,7 +973,7 @@
   </main>
 
   <footer class="footer">
-    <strong>Eka Ari Prayoga</strong> &amp; <strong>Syahreza Dwi Mahardika</strong>
+    Credit by <strong>Eka Ari Prayoga</strong> &amp; <strong>Syahreza Dwi Mahardika</strong>
   </footer>
 
   <div class="toast" id="toast">Tersalin ke clipboard!</div>
@@ -1104,7 +1104,8 @@
       server: `Dec 7, 2026 9:00:12 AM\tHealth of DC-M12-HA-NODE1 is critical.\nRoot Cause :\n1. dcrac01.bpjsketenagakerjaan.go.id.:DiskUtilization-/backup --> Disk Utilization 96 > 95 % (threshold).`,
       url: `Dec 7, 2026 9:05:10 AM\tHealth of EPS is critical.\nRoot Cause :\n1. Response Time 127872 > 65000 ms (threshold).`,
       elastic: `[wslhk2] Failure Count by Channel\nSource\tValidation/ Input Errrors\tApplication Runtime Errors\tRate (1% Baseline)\nWWW\t0\t2\t100.00%`,
-      dynatrace: `overview service (JMO-Pengkinian)\nFailure Rate : 51.02%`
+      dynatrace: `overview service (JMO-Pengkinian)\nFailure Rate : 51.02%`,
+      cloudera: `NameNode Health Bad\n1 Became Bad\nThe health test result for HDFS_HA_NAMENODE_HEALTH has become bad: NameNode summary: cldr-master01.bpjsketenagakerjaan.go.id (Availability: Active, Health: Bad), cldr-master02.bpjsketenagakerjaan.go.id (Availability: Standby, Health: Good). This health test reflects the health of the active NameNode.`
     };
 
     // Global State
@@ -1196,30 +1197,41 @@
     }
 
     function detectCategory(raw) {
-      if (/sdwan|kacab|kcp|kanwil|date time\s+status|response time\s+cpu usage/i.test(raw)) {
-        return 'Network';
-      }
-      if (/hdfs|namenode|datanode|cloudera|cldr-|host_clock_offset/i.test(raw)) {
+      // 1. Cloudera (cek sebelum Network/Server agar host cldr-* / health test tidak ketukar)
+      if (/cloudera|cldr-|hdfs|namenode|datanode|host_clock_offset|became\s+(?:bad|good)|concerning\s+datanode/i.test(raw)) {
         return 'Cloudera';
       }
-      if (/dynatrace|jmo-pengkinian|jmo-kartu|failure rate\s*(overview)?\s*:/i.test(raw)) {
+
+      // 2. Dynatrace (cek failure rate / overview service / JMO service)
+      if (/dynatrace|overview\s+service|failure\s+rate(?:\s+overview)?\s*[:=]|jmo-(?:pengkinian|kartu|login|klaim|cek\s*saldo)/i.test(raw)) {
         return 'Dynatrace';
       }
-      if (/trend vision|executive dashboard|medium risk|high risk/i.test(raw)) {
+
+      // 3. Trend Vision One
+      if (/trend\s*vision|executive\s+dashboard|\b(?:low|medium|high|critical)\s+risk\b/i.test(raw)) {
         return 'Trend Vision';
       }
-      if (/wslhk|jssipp_menu|jmo_facematch|jmo_login|otp_failure|sms otp|baseline|failure count by channel|jsagen/i.test(raw)) {
+
+      // 4. Elastic (termasuk wslhk / wslhk2 / channel bank & e-wallet tanpa header)
+      if (/wslhk\d*|jssipp_menu|jmo_facematch|jmo_login|otp_failure|sms\s*otp|baseline|failure\s+count\s+by\s+channel|jsagen|validation\/\s*input\s+err|application\s+runtime\s+err|^\s*(?:WWW|WWWDISB|BNI|BRI|BRIDISB|BSM|BSI|MANDIRI|BCA|CIMBNIAGA|DIY|FINNET|GRAB|JMO|TOKOPEDIA|SULSELBAR|NAGARI)\s+\d+\s+\d+\s+\d+(?:\.\d+)?%/im.test(raw)) {
         return 'Elastic';
       }
-      if (/urlmonitor|availability of|response time\s+\d+\s*[<>]\s*\d+\s*ms/i.test(raw)) {
-        return 'URL Monitoring';
-      }
-      if (/health of\s+(dc-|drc-)|diskutilization|wls_|linux linux|nodemanager/i.test(raw)) {
+
+      // 5. AppMan / Server (cek sebelum URL Monitoring & Network)
+      if (/health\s+of\s+(?:dc-|drc-|echa-|db-|app-|web-|simfoni)|diskutilization|wls_|linux\s+linux|nodemanager|physical\s+memory\s+utilization|cpu\s+utilization\s+\d+\s*[<>]/i.test(raw)) {
         return 'AppMan / Server';
       }
-      if (/health of\s+/i.test(raw)) {
+
+      // 6. URL Monitoring (App)
+      if (/urlmonitor|availability\s+of|response\s+time\s+\d+\s*[<>]\s*\d+\s*ms|health\s+of\s+[a-z0-9._-]+/i.test(raw)) {
         return 'URL Monitoring';
       }
+
+      // 7. Network (PRTG / Otimon / SDWAN)
+      if (/sdwan|kacab|kcp|kanwil|date\s*time\s+status|sub\s+status|response\s+time\s+cpu\s+usage|\.bpjsketenagakerjaan\.go\.id/i.test(raw)) {
+        return 'Network';
+      }
+
       return 'Network';
     }
 
@@ -1437,48 +1449,65 @@
           body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} ${isGamas ? 'Gamas (Gangguan Massal) sudah selesai pada DB AppMan' : `${healthStatusLine} sudah terpantau Hijau`} dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else if (category === 'Cloudera') {
+        const cleanDetail = stripAppManLeadingTimestamps(cleanedRaw);
+        detailBlock = cleanDetail;
+
         if (status === 'OPEN') {
           subject = `Pelaporan Server Storage HDFS Status Health Merah`;
           issueLine = `Dapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada CLOUDERA dengan rincian:`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada Cloudera HDFS dengan rincian:\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada Cloudera HDFS dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else if (status === 'ESCALATED') {
           subject = `Eskalasi Pelaporan Cloudera HDFS Status Health Merah`;
           issueLine = `Dapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada CLOUDERA dengan rincian:`;
-          body = `Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada Cloudera HDFS dengan rincian:\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear All, @ODD-DC/DRC SYSTEM SERVER\n\nDapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada Cloudera HDFS dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else {
           subject = `Pelaporan Layanan Cloudera Manager Normal Kembali`;
           issueLine = `Dapat kami infokan pada pukul ${activeTime} bahwa layanan Cloudera Manager terpantau sudah normal kembali dengan rincian:`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan pada pukul ${activeTime} bahwa layanan Cloudera Manager terpantau sudah normal kembali dengan rincian:\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan pada pukul ${activeTime} bahwa layanan Cloudera Manager terpantau sudah normal kembali dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindak lanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else if (category === 'Dynatrace') {
-        const svcMatch = cleanedRaw.match(/\(([^)]+)\)/);
-        const rateMatch = cleanedRaw.match(/(\d+(?:\.\d+)?%)/);
-        const svcName = svcMatch ? svcMatch[1] : 'JMO';
-        const rateStr = rateMatch ? rateMatch[1] : '';
+        const cleanDetail = stripAppManLeadingTimestamps(cleanedRaw);
+        const svcMatch = cleanDetail.match(/\(([^)]+)\)/) || cleanDetail.match(/(JMO[-\s][A-Za-z0-9\s]+?)(?:\s+Failure|\s+Overview|\r?\n|$)/i);
+        const rateMatch = cleanDetail.match(/(\d+(?:\.\d+)?\s*%)/);
+        const svcName = svcMatch ? svcMatch[1].trim() : 'JMO';
+        const rateStr = rateMatch ? rateMatch[1].replace(/\s+/, '') : '';
+        detailBlock = cleanDetail;
 
         if (status === 'OPEN') {
           subject = `Pelaporan Dynatrace ${svcName} Failure Rate Overview ${rateStr}`.trim();
           issueLine = `Dapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada overview service (${svcName}) dengan rincian:`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada overview service (${svcName}) dengan rincian:\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada overview service (${svcName}) dengan rincian:\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else if (status === 'ESCALATED') {
           subject = `Eskalasi Pelaporan Dynatrace ${svcName} Failure Rate Overview ${rateStr}`.trim();
           issueLine = `Dapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada overview service (${svcName}) dengan rincian:`;
-          body = `Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada overview service (${svcName}) dengan rincian:\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada overview service (${svcName}) dengan rincian:\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else {
           subject = `Pelaporan Dynatrace ${svcName} Failure Rate ${rateStr} (Normal)`.trim();
           issueLine = `Dapat kami infokan bahwa pada Pukul ${activeTime} pada overview service (${svcName}) sudah terpantau normal dengan rincian:`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} pada overview service (${svcName}) sudah terpantau normal dengan rincian:\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} pada overview service (${svcName}) sudah terpantau normal dengan rincian:\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else if (category === 'Elastic') {
-        const bracketMatch = cleanedRaw.match(/\[([^\]]+)\]/);
-        const targetLabel = bracketMatch ? `[${bracketMatch[1]}]` : lines[0];
-        const dataRows = lines.filter(l => /\d+(?:\.\d+)?%/.test(l) && !/baseline/i.test(l));
-        const isGamas = dataRows.length > 1 || /gamas/i.test(cleanedRaw);
+        const cleanDetail = stripAppManLeadingTimestamps(cleanedRaw);
+        const cleanLines = cleanDetail.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const bracketMatch = cleanDetail.match(/\[([^\]]+)\]/);
+        const wslhkMatch = cleanDetail.match(/\b(wslhk\d*)\b/i);
+        const dataRows = cleanLines.filter(l => /\d+(?:\.\d+)?%/.test(l) && !/baseline/i.test(l));
+        const isGamas = dataRows.length > 1 || /gamas/i.test(cleanDetail);
+        const hasChannelRows = dataRows.length > 0;
+        const cleanName = bracketMatch
+          ? bracketMatch[1]
+          : wslhkMatch
+            ? wslhkMatch[1].toLowerCase()
+            : hasChannelRows
+              ? 'wslhk2'
+              : cleanLines[0];
+        const targetLabel = bracketMatch ? `[${cleanName}]` : cleanName;
         const singleChannel = dataRows.length === 1 ? dataRows[0].split(/\s+/)[0] : '';
-        isElasticLiveSite = /wslhk/i.test(cleanedRaw);
+        isElasticLiveSite = /wslhk/i.test(cleanDetail) || hasChannelRows;
+        detailBlock = cleanDetail;
 
         const detailTitle = isGamas
-          ? `GAMAS pada ${bracketMatch ? bracketMatch[1] : targetLabel}`
+          ? `GAMAS pada ${cleanName}`
           : singleChannel
             ? `${targetLabel} Failure Count by Channel Source (${singleChannel})`
             : targetLabel;
@@ -1486,31 +1515,34 @@
         if (status === 'OPEN') {
           subject = `Pelaporan Insiden Monitoring ITCC - ${detailTitle}`;
           issueLine = `Dapat kami infokan bahwa pada pukul ${activeTime} terdapat alert dengan rincian :`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul ${activeTime} ${isGamas ? `terjadi GAMAS (Gangguan Massal) pada ${bracketMatch ? bracketMatch[1] : targetLabel}` : `terpantau alert pada ${detailTitle}`} dengan rincian sebagai berikut :\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul ${activeTime} ${isGamas ? `terjadi GAMAS (Gangguan Massal) pada ${cleanName}` : `terpantau alert pada ${detailTitle}`} dengan rincian sebagai berikut :\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else if (status === 'ESCALATED') {
           subject = `Eskalasi Pelaporan Insiden Monitoring ITCC - ${detailTitle}`;
           issueLine = `Dapat kami infokan bahwa pada pukul ${activeTime} masih terdapat alert dengan rincian :`;
-          body = `Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada pukul ${activeTime} ${isGamas ? `masih terjadi GAMAS (Gangguan Massal) pada ${bracketMatch ? bracketMatch[1] : targetLabel}` : `Aplikasi Elastic pada ${detailTitle} masih terpantau merah`} dengan rincian sebagai berikut :\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada pukul ${activeTime} ${isGamas ? `masih terjadi GAMAS (Gangguan Massal) pada ${cleanName}` : `Aplikasi Elastic pada ${detailTitle} masih terpantau merah`} dengan rincian sebagai berikut :\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         } else {
           subject = `Pelaporan Insiden Monitoring ITCC - ${detailTitle} (UP / Hijau)`;
           issueLine = `Dapat kami infokan bahwa pada pukul ${activeTime} sudah terpantau hijau / normal kembali dengan rincian :`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul ${activeTime} ${isGamas ? `Gamas (Gangguan Massal) sudah selesai pada ${bracketMatch ? bracketMatch[1] : targetLabel}` : `terpantau sudah UP / Hijau pada ${detailTitle}`} dengan rincian sebagai berikut :\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul ${activeTime} ${isGamas ? `Gamas (Gangguan Massal) sudah selesai pada ${cleanName}` : `terpantau sudah UP / Hijau pada ${detailTitle}`} dengan rincian sebagai berikut :\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else {
-        const scoreMatch = cleanedRaw.match(/(\d+(?:\.\d+)?\s*\([^)]+\))/);
+        const cleanDetail = stripAppManLeadingTimestamps(cleanedRaw);
+        const scoreMatch = cleanDetail.match(/(\d+(?:\.\d+)?\s*\([^)]+\))/);
         const scoreStr = scoreMatch ? scoreMatch[1] : lines[0];
+        detailBlock = cleanDetail;
+
         if (status === 'OPEN') {
           subject = `Pelaporan Trend Vision One - Executive Dashboard ${scoreStr}`;
           issueLine = `Dapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada layar Trend vision one dengan rincian:`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada layar Trend vision one dengan rincian:\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} terdapat alert pada layar Trend vision one dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\n${pic}`;
         } else if (status === 'ESCALATED') {
           subject = `Eskalasi Pelaporan Trend Vision One - Executive Dashboard ${scoreStr}`;
           issueLine = `Dapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada layar Trend vision one dengan rincian:`;
-          body = `Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada layar Trend vision one dengan rincian:\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\n${pic}`;
+          body = `Dear All, @ODD-APPLICATION OPERATION\n\nDapat kami infokan bahwa pada Pukul ${activeTime} masih terdapat alert pada layar Trend vision one dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\n${pic}`;
         } else {
           subject = `Pelaporan Trend Vision One Terpantau Hijau - ${scoreStr}`;
           issueLine = `Dapat kami infokan bahwa pada Pukul ${activeTime} sudah terpantau hijau pada layar Trend vision one dengan rincian:`;
-          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} sudah terpantau hijau pada layar Trend vision one dengan rincian:\n\n${cleanedRaw}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\n${pic}`;
+          body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} sudah terpantau hijau pada layar Trend vision one dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terima kasih.\n\nRegards,\n${pic}`;
         }
       }
 
@@ -1703,7 +1735,7 @@
                     <option value="Network" ${genCategory === 'Network' ? 'selected' : ''}>Network (PRTG / SDWAN)</option>
                     <option value="AppMan / Server" ${genCategory === 'AppMan / Server' ? 'selected' : ''}>Server &amp; Storage DB AppMan</option>
                     <option value="URL Monitoring" ${genCategory === 'URL Monitoring' ? 'selected' : ''}>URL Monitoring (App)</option>
-                    <option value="Elastic" ${genCategory === 'Elastic' ? 'selected' : ''}>Elastic (wslhk2 / JMO / OTP)</option>
+                    <option value="Elastic" ${genCategory === 'Elastic' ? 'selected' : ''}>Elastic (wslhk / JMO / OTP)</option>
                     <option value="Cloudera" ${genCategory === 'Cloudera' ? 'selected' : ''}>Cloudera HDFS</option>
                     <option value="Dynatrace" ${genCategory === 'Dynatrace' ? 'selected' : ''}>Dynatrace JMO</option>
                     <option value="Trend Vision" ${genCategory === 'Trend Vision' ? 'selected' : ''}>Trend Vision One</option>
@@ -1734,6 +1766,8 @@
                     <button type="button" class="sample-chip" onclick="loadSample('server')">Server DC-M12</button>
                     <button type="button" class="sample-chip" onclick="loadSample('url')">URL EPS</button>
                     <button type="button" class="sample-chip" onclick="loadSample('elastic')">Elastic wslhk2</button>
+                    <button type="button" class="sample-chip" onclick="loadSample('dynatrace')">Dynatrace</button>
+                    <button type="button" class="sample-chip" onclick="loadSample('cloudera')">Cloudera</button>
                   </div>
                 </div>
                 <textarea
