@@ -973,7 +973,7 @@
   </main>
 
   <footer class="footer">
-     <strong>Eka Ari Prayoga</strong> &amp; <strong>Syahreza Dwi Mahardika</strong>
+    Credit by <strong>Eka Ari Prayoga</strong> &amp; <strong>Syahreza Dwi Mahardika</strong>
   </footer>
 
   <div class="toast" id="toast">Tersalin ke clipboard!</div>
@@ -1328,7 +1328,8 @@
         monCat = 'Application';
       }
 
-      const severity = status === 'RESOLVED' ? '🟢' : '🔴';
+      const isWarning = /\bis\s+warning\b/i.test(rawText);
+      const severity = status === 'RESOLVED' ? '🟢' : isWarning ? '🟠' : '🔴';
       const statusLabel = status === 'RESOLVED' ? 'Resolved' : status === 'ESCALATED' ? 'Escalated' : 'Open';
       return { source, monCat, severity, statusLabel };
     }
@@ -1380,8 +1381,10 @@
       } else if (category === 'URL Monitoring') {
         const cleanDetail = stripAppManLeadingTimestamps(cleanedRaw);
         const cleanLines = cleanDetail.split(/\r?\n/).filter(Boolean);
-        const healthMatch = cleanDetail.match(/(?:Health of|Resource)\s+([^\n.]+?)\s+is\s+(critical|clear|down|up)/i);
-        const appName = healthMatch ? healthMatch[1].trim() : cleanLines[0].replace(/\.$/, '');
+        const healthMatch = cleanDetail.match(/(?:Health of|Resource)\s+([^\n.]+?)\s+is\s+(critical|warning|clear|down|up)/i);
+        const appName = healthMatch
+          ? healthMatch[1].trim()
+          : cleanLines[0].replace(/^(?:Health of|Resource)\s+/i, '').replace(/\s+is\s+(?:critical|warning|clear|down|up)\.?$/i, '').replace(/\.$/, '').trim();
         detailBlock = cleanDetail;
 
         if (status === 'OPEN') {
@@ -1398,12 +1401,14 @@
           body = `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada Pukul ${activeTime} layanan ${appName} terpantau sudah UP / Clear dengan rincian:\n\n${cleanDetail}\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\n${pic}`;
         }
       } else if (category === 'AppMan / Server') {
-        const healthMatches = [...cleanedRaw.matchAll(/Health of\s+([^\s]+)\s+is\s+(critical|clear)/gi)];
+        const healthMatches = [...cleanedRaw.matchAll(/Health of\s+([^\s]+)\s+is\s+(critical|warning|clear)/gi)];
         const isGamas = healthMatches.length > 1 || /gamas|linux linux/i.test(cleanedRaw);
         const cleanDetail = isGamas ? cleanedRaw : stripAppManLeadingTimestamps(cleanedRaw);
         const cleanLines = cleanDetail.split(/\r?\n/).filter(Boolean);
-        const serverTarget = healthMatches.length > 0 ? healthMatches[0][1] : cleanLines[0];
-        const healthLineMatch = cleanDetail.match(/Health of\s+[^\n.]+?\s+is\s+(?:critical|clear)\.?/i);
+        const serverTarget = healthMatches.length > 0
+          ? healthMatches[0][1]
+          : cleanLines[0].replace(/^Health of\s+/i, '').replace(/\s+is\s+(?:critical|warning|clear)\.?$/i, '').trim();
+        const healthLineMatch = cleanDetail.match(/Health of\s+[^\n.]+?\s+is\s+(?:critical|warning|clear)\.?/i);
         const healthStatusLine = healthLineMatch
           ? (healthLineMatch[0].endsWith('.') ? healthLineMatch[0] : `${healthLineMatch[0]}.`)
           : `Health of ${serverTarget} is ${status === 'RESOLVED' ? 'clear' : 'critical'}.`;
