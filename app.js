@@ -15,13 +15,13 @@ const HO_PERSONNEL = [
   { name: "Ade Jumanta", role: "ITCC Support Lead (Backup)" },
   { name: "A. Baihaqi", role: "ITCC Support Lead (Backup)" },
   { name: "Marcelino M.", role: "ITCC Support Lead (Backup)" },
-  { name: "Samuel S.", role: "AGENT" },
-  { name: "Jeremi Hesekiel", role: "AGENT" },
-  { name: "Rinaldy W.", role: "AGENT" },
-  { name: "Fahmi Hidayat", role: "AGENT (Backup)" },
-  { name: "Hadi Angga", role: "AGENT (Backup)" },
-  { name: "Eka Ari", role: "AGENT (Backup)" },
-  { name: "Syahreza", role: "AGENT (Backup)" }
+  { name: "Samuel S.", role: "ITCC Support" },
+  { name: "Jeremi Hesekiel", role: "ITCC Support" },
+  { name: "Rinaldy W.", role: "ITCC Support" },
+  { name: "Fahmi Hidayat", role: "ITCC Support (Backup)" },
+  { name: "Hadi Angga", role: "ITCC Support (Backup)" },
+  { name: "Eka Ari", role: "ITCC Support (Backup)" },
+  { name: "Syahreza", role: "ITCC Support (Backup)" }
 ];
 
 /* ===== 3 SHIFT RESMI ===== */
@@ -71,14 +71,14 @@ const DATA = {
     { tool: "cloudera", username: "monitoring", password: "monitoring#2024" },
     { tool: "dynatrace", username: "admin", password: "P@ssw0rd123!" }
   ],
-  pic_roles: {
-    "AGENT": ["Samuel S.", "Jeremi Hesekiel", "Rinaldy W.", "Fahmi Hidayat", "Hadi Angga", "Eka Ari", "Syahreza"],
+pic_roles: {
+    "ITCC Support": ["Samuel S.", "Jeremi Hesekiel", "Rinaldy W.", "Fahmi Hidayat", "Hadi Angga", "Eka Ari", "Syahreza"],
     "ITCC Support Lead": ["Sigit Febrianto", "L. Akrama", "Ausha J.", "Agung", "Ade Jumanta", "A. Baihaqi", "Marcelino M."],
     "SPV": ["Auli Stanza"]
   },
   templates: [
-    { id: "open-1", status: "OPEN", source: "Eka 1.txt", category: "Elastic", title: "Elastic2 - jssipp_menu", target: "IT Specialist Support", pic: "Eka Ari - AGENT (Backup)", note: "", content: `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] terpantau DOWN dengan rincian sebagai :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka Ari - AGENT (Backup)` },
-    { id: "open-2", status: "OPEN", source: "Eka 1.txt", category: "Network", title: "Network - 103 KCP Manokwari Esau Sesa", target: "IT Specialist Support", pic: "Eka Ari - AGENT (Backup)", note: "", content: `subjek : Pelaporan Network Monitoring 103 KCP Manokwari Esau Sesa\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan di 103 KCP Manokwari Esau Sesa pada Pukul 23:03:00 PM terpantau DOWN.\n\nRegards,\nEka Ari - AGENT (Backup)` },
+    { id: "open-1", status: "OPEN", source: "Eka 1.txt", category: "Elastic", title: "Elastic2 - jssipp_menu", target: "IT Specialist Support", pic: "Eka Ari - ITCC Support (Backup)", note: "", content: `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] terpantau DOWN dengan rincian sebagai :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka Ari - ITCC Support (Backup)` },
+    { id: "open-2", status: "OPEN", source: "Eka 1.txt", category: "Network", title: "Network - 103 KCP Manokwari Esau Sesa", target: "IT Specialist Support", pic: "Eka Ari - ITCC Support (Backup)", note: "", content: `subjek : Pelaporan Network Monitoring 103 KCP Manokwari Esau Sesa\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan di 103 KCP Manokwari Esau Sesa pada Pukul 23:03:00 PM terpantau DOWN.\n\nRegards,\nEka Ari - ITCC Support (Backup)` },
     { id: "esc-1", status: "ESCALATED", source: "Eka 2.txt", category: "Elastic", title: "Elastic2 - jssipp_menu (Escalated)", target: "@ODD-APPLICATION OPERATION", pic: "Ausha J. - ITCC Support Lead", note: "", content: `Dear All, @ODD-APPLICATION OPERATION\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] masih terpantau Down.\n\nRegards,\nAusha J. - ITCC Support Lead` },
     { id: "res-1", status: "RESOLVED", source: "Eka 3.txt", category: "Network", title: "Network - N31 KCP Trenggalek Soekarno Hatta (UP)", target: "IT Specialist Support", pic: "Agung - ITCC Support Lead", note: "", content: `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan N31 KCP Trenggalek Soekarno Hatta sudah terpantau UP.\n\nRegards,\nAgung - ITCC Support Lead` },
     { id: "war-1", status: "WARROOM", source: "Warrom-1 (2).txt", category: "Network", title: "WAG Warroom Network (PRTG) - DUKCAPIL ADMINDUK", target: "WAG Warroom", pic: "Ticket No: 1400971", note: "", content: `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1400971\nIssue: DUKCAPIL ADMINDUK Terpantau Down.\n\nSeverity : 🔴\nSource: PRTG\nMonitoring Category: Network\nStatus: Open` }
