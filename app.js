@@ -2,7 +2,7 @@
 const DEFAULT_GAS_DRIVE_URL = "https://script.google.com/macros/s/AKfycbzejGLcTFymAUZN4uim3YRKSlb9Uv0lPDkwVBV3NBWVMpXg9wwaiaDRwd0pVJoUF1aOWQ/exec";
 
 function getGasDriveUrl() {
-  return localStorage.getItem('https://drive.google.com/drive/folders/1HuqJOlk26wKU7-BfU46xIHkqu9yO7knE?usp=sharing') || DEFAULT_GAS_DRIVE_URL;
+  return localStorage.getItem('itcc_gas_drive_url') || DEFAULT_GAS_DRIVE_URL;
 }
 
 /* ===== DAFTAR PERSONEL & JABATAN RESMI ITCC ===== */
