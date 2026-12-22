@@ -8,13 +8,13 @@ function getGasDriveUrl() {
 /* ===== DAFTAR PERSONEL & JABATAN RESMI ITCC ===== */
 const HO_PERSONNEL = [
   { name: "Auli Stanza", role: "SPV" },
-  { name: "Sigit Febrianto", role: "LEADER" },
-  { name: "L. Akrama", role: "LEADER" },
-  { name: "Ausha J.", role: "LEADER" },
-  { name: "Agung", role: "LEADER (Backup)" },
-  { name: "Ade Jumanta", role: "LEADER (Backup)" },
-  { name: "A. Baihaqi", role: "LEADER (Backup)" },
-  { name: "Marcelino M.", role: "LEADER (Backup)" },
+  { name: "Sigit Febrianto", role: "ITCC Support Lead" },
+  { name: "L. Akrama", role: "ITCC Support Lead" },
+  { name: "Ausha J.", role: "ITCC Support Lead" },
+  { name: "Agung", role: "ITCC Support Lead (Backup)" },
+  { name: "Ade Jumanta", role: "ITCC Support Lead (Backup)" },
+  { name: "A. Baihaqi", role: "ITCC Support Lead (Backup)" },
+  { name: "Marcelino M.", role: "ITCC Support Lead (Backup)" },
   { name: "Samuel S.", role: "AGENT" },
   { name: "Jeremi Hesekiel", role: "AGENT" },
   { name: "Rinaldy W.", role: "AGENT" },
@@ -73,14 +73,14 @@ const DATA = {
   ],
   pic_roles: {
     "AGENT": ["Samuel S.", "Jeremi Hesekiel", "Rinaldy W.", "Fahmi Hidayat", "Hadi Angga", "Eka Ari", "Syahreza"],
-    "LEADER": ["Sigit Febrianto", "L. Akrama", "Ausha J.", "Agung", "Ade Jumanta", "A. Baihaqi", "Marcelino M."],
+    "ITCC Support Lead": ["Sigit Febrianto", "L. Akrama", "Ausha J.", "Agung", "Ade Jumanta", "A. Baihaqi", "Marcelino M."],
     "SPV": ["Auli Stanza"]
   },
   templates: [
     { id: "open-1", status: "OPEN", source: "Eka 1.txt", category: "Elastic", title: "Elastic2 - jssipp_menu", target: "IT Specialist Support", pic: "Eka Ari - AGENT (Backup)", note: "", content: `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] terpantau DOWN dengan rincian sebagai :\n\njssipp_menu\nFunction Name\tRunning Count\t1% Baseline\n/GetDataKuisioner\t93\t100.00\n\nDemikian disampaikan, atas respon dan tindaklanjutnya diucapkan terimakasih.\n\nRegards,\nEka Ari - AGENT (Backup)` },
     { id: "open-2", status: "OPEN", source: "Eka 1.txt", category: "Network", title: "Network - 103 KCP Manokwari Esau Sesa", target: "IT Specialist Support", pic: "Eka Ari - AGENT (Backup)", note: "", content: `subjek : Pelaporan Network Monitoring 103 KCP Manokwari Esau Sesa\n\nDear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan di 103 KCP Manokwari Esau Sesa pada Pukul 23:03:00 PM terpantau DOWN.\n\nRegards,\nEka Ari - AGENT (Backup)` },
-    { id: "esc-1", status: "ESCALATED", source: "Eka 2.txt", category: "Elastic", title: "Elastic2 - jssipp_menu (Escalated)", target: "@ODD-APPLICATION OPERATION", pic: "Ausha J. - LEADER", note: "", content: `Dear All, @ODD-APPLICATION OPERATION\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] masih terpantau Down.\n\nRegards,\nAusha J. - LEADER` },
-    { id: "res-1", status: "RESOLVED", source: "Eka 3.txt", category: "Network", title: "Network - N31 KCP Trenggalek Soekarno Hatta (UP)", target: "IT Specialist Support", pic: "Agung - LEADER (Backup)", note: "", content: `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan N31 KCP Trenggalek Soekarno Hatta sudah terpantau UP.\n\nRegards,\nAgung - LEADER (Backup)` },
+    { id: "esc-1", status: "ESCALATED", source: "Eka 2.txt", category: "Elastic", title: "Elastic2 - jssipp_menu (Escalated)", target: "@ODD-APPLICATION OPERATION", pic: "Ausha J. - ITCC Support Lead", note: "", content: `Dear All, @ODD-APPLICATION OPERATION\nDapat kami infokan bahwa pada pukul 00:35 [jssipp_menu] masih terpantau Down.\n\nRegards,\nAusha J. - ITCC Support Lead` },
+    { id: "res-1", status: "RESOLVED", source: "Eka 3.txt", category: "Network", title: "Network - N31 KCP Trenggalek Soekarno Hatta (UP)", target: "IT Specialist Support", pic: "Agung - ITCC Support Lead", note: "", content: `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nDapat kami infokan bahwa layanan N31 KCP Trenggalek Soekarno Hatta sudah terpantau UP.\n\nRegards,\nAgung - ITCC Support Lead` },
     { id: "war-1", status: "WARROOM", source: "Warrom-1 (2).txt", category: "Network", title: "WAG Warroom Network (PRTG) - DUKCAPIL ADMINDUK", target: "WAG Warroom", pic: "Ticket No: 1400971", note: "", content: `Dear IT Specialist Support BPJS Ketenagakerjaan,\n\nTicket No: 1400971\nIssue: DUKCAPIL ADMINDUK Terpantau Down.\n\nSeverity : 🔴\nSource: PRTG\nMonitoring Category: Network\nStatus: Open` }
   ]
 };
@@ -114,8 +114,8 @@ let genWarroomSeverity = 'AUTO';
 let genWarroomAlertTime = '';
 let genRawInput = SAMPLE_LOGS.network;
 let genCustomTime = '';
-let genRole = localStorage.getItem('itcc_selected_role') || 'LEADER';
-if (!DATA.pic_roles[genRole]) genRole = 'LEADER';
+let genRole = localStorage.getItem('itcc_selected_role') || 'ITCC Support Lead';
+if (!DATA.pic_roles[genRole]) genRole = 'ITCC Support Lead';
 let genPicName = localStorage.getItem('itcc_selected_pic_name') || DATA.pic_roles[genRole][0];
 if (!DATA.pic_roles[genRole].includes(genPicName)) genPicName = DATA.pic_roles[genRole][0];
 
@@ -230,6 +230,14 @@ function extractTimestamps(raw) {
   const fallback = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
   return { latest: fallback, earliest: fallback, fullEarliest: fallback };
 }
+
+function getEscalatedGreeting(category) {
+  if (category === 'Network') return 'Dear All, @ODD-NETWORK OPERATION';
+  if (category === 'URL Monitoring' || category === 'Elastic') return 'Dear All, @ODD-APPLICATION OPERATION';
+  if (category === 'AppMan / Server') return 'Dear All, @ODD-DC/DRC SYSTEM SERVER';
+  return 'Dear All, @ODD-OPERATION';
+}
+
 function generateReport(rawText, status, catOverride, customTime, pic) {
   const cleanedRaw = cleanRawAlertText(rawText);
   if (!cleanedRaw) return { category: 'Network', detectedTime: '', earliestTime: '', latestTime: '', fullAlertTime: '', subject: '', body: '', warroomBody: '', warDefaults: { source: 'PRTG', severity: '🔴', statusLabel: 'Open' } };
@@ -238,7 +246,11 @@ function generateReport(rawText, status, catOverride, customTime, pic) {
   const activeTime = customTime.trim() || times.earliest;
   const lines = cleanedRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const targetTitle = lines[0] || category;
-  const greeting = status === 'ESCALATED' ? 'Dear All, @ODD-OPERATION' : 'Dear IT Specialist Support BPJS Ketenagakerjaan,';
+
+  const greeting = status === 'ESCALATED'
+    ? getEscalatedGreeting(category)
+    : 'Dear IT Specialist Support BPJS Ketenagakerjaan,';
+
   const stateWord = status === 'RESOLVED' ? 'sudah terpantau UP / Normal' : status === 'ESCALATED' ? 'masih terpantau alert / DOWN' : 'terpantau alert / DOWN';
   const statusLabel = status === 'RESOLVED' ? 'Resolved' : status === 'ESCALATED' ? 'Escalated' : 'Open';
   const severity = genWarroomSeverity === 'AUTO' ? (status === 'RESOLVED' ? '🟢' : '🔴') : genWarroomSeverity;
