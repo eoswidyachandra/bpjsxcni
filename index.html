@@ -1921,7 +1921,7 @@
     #statusTabs .tab-btn.active .ico{background:var(--c);box-shadow:0 4px 10px -3px var(--c)}
     #statusTabs .tab-btn.active .tab-count{color:var(--c)!important}
     #statusTabs .tab-count{background:color-mix(in srgb,var(--c) 12%,transparent)!important;color:var(--c)!important;border-radius:999px!important;padding:1px 9px!important;font-weight:650}
-    .tab-btn[onclick*="'GENERATOR'"]{--c:#f59e0b!important}.tab-btn[onclick*="'ALL'"]{--c:#475569!important}.tab-btn[onclick*="'OPEN'"]{--c:#dc2626!important}
+    .tab-btn[onclick*="'GENERATOR'"]{--c:#f59e0b!important}.tab-btn[onclick*="'LKH'"]{--c:#0f766e!important}.tab-btn[onclick*="'ALL'"]{--c:#475569!important}.tab-btn[onclick*="'OPEN'"]{--c:#dc2626!important}
     .tab-btn[onclick*="'ESCALATED'"]{--c:#ea580c!important}.tab-btn[onclick*="'RESOLVED'"]{--c:#16a34a!important}.tab-btn[onclick*="'WARROOM'"]{--c:#7c3aed!important}
     .tab-btn[onclick*="'SLA_CALC'"]{--c:#0d9488!important}.tab-btn[onclick*="'KPI_VENDOR'"]{--c:#2563eb!important}.tab-btn[onclick*="'ABSENSI'"]{--c:#4f46e5!important}
     .tab-btn[onclick*="'ABSEN_BUAT'"]{--c:#db2777!important}.tab-btn[onclick*="'REKAP_INSIDEN'"]{--c:#0891b2!important}.tab-btn[onclick*="'ACCOUNTS'"]{--c:#ca8a04!important}
@@ -2028,6 +2028,7 @@
         {"name": "Sigit", "code": "83JP-P5S7-QJHD-4AUY"},
         {"name": "Fahmi", "code": "SDPU-C3QE-UWE6-WPUB"},
         {"name": "Jeremi", "code": "SDPU-C3QE-UWE6-WPUB"}
+        {"name": "Marchel", "code": "C965-F2VZ-3Q46-GRAY"}
       ],
       tool_credentials: [
         {"tool": "appman", "username": "monitoring", "password": "Itcc@2024"},
@@ -2051,7 +2052,7 @@
           "Agung",
           "Ade Jumanta",
           "A. Baihaqi",
-          "Marcelino M."
+          "Marchelino M."
         ],
         "ITCC Support Lead": [
           "Sigit Febrianto",
@@ -2060,7 +2061,7 @@
           "Agung",
           "Ade Jumanta",
           "A. Baihaqi",
-          "Marcelino M."
+          "Marchelino M."
         ],
         "Supervisor": [
           "Auli Stanza"
@@ -3640,6 +3641,7 @@ Berikut Report live site preview dengan rincian sebagai berikut :`
 
       const tabs = [
         { key: 'GENERATOR', label: '⚡ Generator Otomatis', count: null },
+        { key: 'LKH', label: '📝 Laporan Kerja Harian', count: null },
         { key: 'ALL', label: 'Semua Template', count: counts.ALL },
         { key: 'OPEN', label: '🔴 OPEN', count: counts.OPEN },
         { key: 'ESCALATED', label: '🟠 ESCALATED', count: counts.ESCALATED },
@@ -3652,7 +3654,7 @@ Berikut Report live site preview dengan rincian sebagai berikut :`
         { key: 'ACCOUNTS', label: '🔐 Akun & Kredensial', count: counts.ACCOUNTS }
       ];
 
-      const navGroups = { 0: 'OPERASIONAL', 6: 'KPI & ADMINISTRASI', 9: 'LAPORAN & AKSES' };
+      const navGroups = { 0: 'OPERASIONAL', 7: 'KPI & ADMINISTRASI', 10: 'LAPORAN & AKSES' };
       document.getElementById('statusTabs').innerHTML = tabs.map((t, i) => `${navGroups[i] ? `<div class="nav-group">${navGroups[i]}</div>` : ''}
         <button class="tab-btn ${currentTab === t.key ? 'active' : ''}" onclick="setTab('${t.key}')">
           ${t.label}
@@ -4458,7 +4460,7 @@ ${body}`, 'Subject & Isi laporan berhasil disalin!');
         <label><strong>Status</strong><br><select class="select-ctrl" onchange="absen.type=this.value;absSaveProfil();absenGen()"><option value="KARYAWAN" ${K?'selected':''}>Karyawan</option><option value="PKWT" ${K?'':'selected'}>PKWT</option></select></label>
         <label><strong>Nama</strong><br>${I('nama','text','placeholder="Nama lengkap"')}</label>
         ${K?`<label><strong>Bulan</strong><br>${I('bulan','month')}</label>`:`<label><strong>Jabatan</strong><br>${I('jabatan')}</label><label><strong>Mulai</strong><br>${I('start','date')}</label><label><strong>Sampai</strong><br>${I('end','date')}</label>`}
-        <button class="btn" onclick="absenGen()">Buat / Reset Tabel</button></div>
+        <button class="btn" onclick="if(confirm('Buat ulang tabel? Isian manual (jam, laporan, foto) akan hilang.')){showToast('Tabel dibuat ulang');absenGen();}">🔄 Buat ulang tabel</button></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end"><label><strong>Jam masuk</strong><br>${I('dIn','time')}</label><label><strong>Jam ${K?'keluar':'pulang'}</strong><br>${I('dOut','time')}</label>${K?`<label><strong>Keterangan</strong><br>${I('dKet','text','list="absKet"')}</label>`:''}
         ${K?`<label><input type="checkbox" ${a.ttd?'checked':''} onchange="absen.ttd=this.checked"> Pasang TTD PIC</label>`:''}
         <button class="btn" onclick="absenApply()">${a.src?'Isi jam yang kosong':'Isi semua hari kerja'}</button><button class="btn btn-excel" onclick="absenExport()">📗 Download Excel</button><button class="btn btn-primary" onclick="absenPdf()">📕 Download PDF</button></div>
@@ -4467,11 +4469,53 @@ ${body}`, 'Subject & Isi laporan berhasil disalin!');
         <small>Centang <strong>Libur</strong> untuk hari libur. Jam diisi dari tombol di atas, lalu sesuaikan per hari bila perlu.</small>
         <div class="rekap-table-wrap"><table class="rekap-table"><thead><tr><th>No</th><th>Hari</th><th>Tanggal</th><th>Libur</th><th>Masuk</th><th>${K?'Keluar':'Pulang'}</th>${K?'<th>Keterangan</th>':'<th>Laporan Kerja Harian</th><th>Noted</th><th>Foto Absen</th>'}</tr></thead><tbody>${rows}</tbody></table></div></div></div>`;}
 
+    /* ===== LAPORAN KERJA HARIAN ===== */
+    const LKH_JAM={Pagi:'06:00 - 15:00',Siang:'14:00 - 23:00',Malam:'22:00 - 07:00'};
+    const lkh={nama:'',shift:'Pagi',date:_iso(new Date()),solved:[],open:[],file:'',text:''};
+    const lkhTime=v=>{if(typeof v!=='number')return String(v||'').trim();const d=new Date(Math.round((v-25569)*86400)*1000);return `${d.getUTCMonth()+1}/${d.getUTCDate()}/${d.getUTCFullYear()} ${d.getUTCHours()}:${_p(d.getUTCMinutes())}:${_p(d.getUTCSeconds())}`;};
+    async function lkhLoad(inp){const f=inp.files[0];if(!f)return;
+      try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),utama='Handover_Terbaru';let rows,h=-1;
+        for(const n of [...wb.SheetNames].sort((a,b)=>(b===utama)-(a===utama))){rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});
+          h=rows.findIndex(r=>{const c=r.map(v=>String(v).trim().toLowerCase());return['ticket','gangguan','status'].every(k=>c.includes(k));});if(h>=0)break;}
+        if(h<0)throw new Error('kolom Ticket, Gangguan, dan Status tidak ditemukan');
+        const col=k=>rows[h].findIndex(v=>String(v).trim().toLowerCase()===k),t=col('ticket'),g=col('gangguan'),st=col('status'),w=col('alert time');
+        lkh.solved=[];lkh.open=[];
+        rows.slice(h+1).forEach(r=>{const no=String(r[t]).trim();if(!/^\d/.test(no))return;
+          (/^\s*(resolved|solved|closed)/i.test(r[st])?lkh.solved:lkh.open).push({no,judul:String(r[g]).replace(/\s+/g,' ').trim(),waktu:w<0?'':lkhTime(r[w])});});
+        const nm=f.name.replace(/\.xlsx?$/i,'').replace(/[_()]+/g,' ').replace(/\s+/g,' '),
+          who=nm.match(/HO\s*-\s*(.+?)\s+(?:Senin|Selasa|Rabu|Kamis|Jum'?at|Sabtu|Minggu|Shift)\b/i),sh=nm.match(/Shift (Pagi|Siang|Malam)/i),
+          tg=nm.match(/\b(\d{1,2}) (jan|feb|mar|apr|mei|jun|jul|agu|sep|okt|nov|des)[a-z]* (\d{4})/i);
+        lkh.nama=who?who[1]:'';if(sh)lkh.shift=sh[1][0].toUpperCase()+sh[1].slice(1).toLowerCase();
+        if(tg)lkh.date=`${tg[3]}-${_p('jan feb mar apr mei jun jul agu sep okt nov des'.split(' ').indexOf(tg[2].toLowerCase())+1)}-${_p(+tg[1])}`;
+        lkh.file=f.name;lkhBuild();
+        if(!who||!sh||!tg)showToast('Periksa nama, shift, dan tanggal: tidak semua terbaca dari nama file');
+      }catch(err){showToast('Gagal membaca file: '+err.message);}}
+    function lkhBuild(){const L=lkh,d=new Date(L.date+'T00:00'),jam=a=>a.map(x=>LKH_JAM[L.shift]+' : '+x).join('\n'),
+      tgl=isNaN(d)?'':`${ABS_HARI[d.getDay()]} ${d.getDate()} ${ABS_BLN[d.getMonth()]} ${d.getFullYear()}`;
+      L.text=[`Laporan Kerja Harian Shift ${L.shift} - ${L.nama} - BPJSTK - ${tgl}`,'',
+        jam(['Membuat Rencana Kerja Harian','Handover dengan EOS Sebelumnya','Standby BPJSTK','Monitoring Availability : Website, Elearning, Plkk, Eps, Perisai, Presensi Online, Sipp, Hcis, LapakAsik Online, Smile, Simfoni, Sidia','Memonitoring via aplikasi / web monitoring : PRTG, Elastic, dyna trace, Cloudera Manager, elk.bpjstenagakerja.go.id, otimon.bpjstenagakerja.go.id, Aplication Manager, TrendAI vision one.']),'',
+        'Ticket Sudah Solved :',L.solved.map(x=>x.no+'\t'+x.judul).join('\n')||'-','',
+        'Ticket Belum Solved :',L.open.map(x=>x.no+'\t'+x.judul+(x.waktu?' - '+x.waktu:'')).join('\n')||'-','',
+        jam(['Update Log Book dan Event Management','Handover Shift','Handover Laporan Kerja'])].join('\n');
+      if(currentTab==='LKH')renderLkhView();}
+    function lkhSet(k,v){lkh[k]=v;if(lkh.file)lkhBuild();}
+    function renderLkhView(){const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),col='style="display:flex;flex-direction:column;gap:6px"';
+      document.getElementById('mainContent').innerHTML=`<div class="panel-card" style="margin-bottom:16px"><div class="panel-header"><h2>📤 1. Unggah file handover (HO)</h2></div><div class="panel-body">
+        <input type="file" accept=".xlsx,.xls" onchange="lkhLoad(this)">
+        <p>${lkh.file?`${e(lkh.file)}: ${lkh.solved.length} tiket sudah solved, ${lkh.open.length} belum.`:'Nama, shift, dan tanggal diambil dari nama file, contoh: HO - Agung Rabu Shift Pagi (23 Des 2026).xlsx'}</p>
+        <div class="form-row-3"><label class="form-label" ${col}>Nama<input type="text" class="input-ctrl" value="${e(lkh.nama)}" onchange="lkhSet('nama',this.value)"></label>
+        <label class="form-label" ${col}>Shift<select class="select-ctrl" onchange="lkhSet('shift',this.value)">${Object.keys(LKH_JAM).map(k=>`<option value="${k}" ${k===lkh.shift?'selected':''}>${k} (${LKH_JAM[k]})</option>`).join('')}</select></label>
+        <label class="form-label" ${col}>Tanggal<input type="date" class="input-ctrl" value="${lkh.date}" onchange="lkhSet('date',this.value)"></label></div></div></div>
+        <div class="panel-card"><div class="panel-header"><h2>📋 2. Hasil laporan</h2><button class="btn btn-primary" onclick="lkh.text?copyText(lkh.text,'Laporan disalin!'):showToast('Unggah file HO dulu')">📋 Salin laporan</button></div>
+        <div class="panel-body"><textarea rows="26" style="width:100%" oninput="lkh.text=this.value" placeholder="Laporan muncul setelah file diunggah">${e(lkh.text)}</textarea></div></div>`;}
+
     function render() {
       renderStats();
       renderTabs();
       if (currentTab === 'GENERATOR') {
         renderGeneratorView();
+      } else if (currentTab === 'LKH') {
+        renderLkhView();
       } else if (currentTab === 'SLA_CALC') {
         renderSlaCalculatorView();
       } else if (currentTab === 'REKAP_INSIDEN') {
@@ -7643,7 +7687,7 @@ ${body}`, 'Subject & Isi laporan berhasil disalin!');
   </script>
 <script>
 (function(){
-var HERO={GENERATOR:['Generator Otomatis','Tempel log alert, dapatkan laporan Email/Grup dan pesan WAG Warroom yang siap disalin.'],ALL:['Semua Template','Seluruh template laporan insiden ITCC dalam satu tempat.'],OPEN:['Template OPEN','Laporan awal setelah alert, dibuat di bawah 4 menit.'],ESCALATED:['Template ESCALATED','Eskalasi segera setelah laporan OPEN.'],RESOLVED:['Template RESOLVED','Laporan penutupan setelah layanan kembali normal, di bawah 13 menit.'],WARROOM:['Template WARROOM','Pesan WAG Warroom untuk Open, Escalated, dan Resolved.'],SLA_CALC:['Kalkulator SLA','Hitung Reporting ≤ 4 menit dan Response ≤ 13 menit untuk Event dan SIMFONI.'],KPI_VENDOR:['KPI SLA Vendor','Unggah CSV SIMFONI dan Event Management, lalu unduh laporan compliance bulanan.'],ABSENSI:['Rekap Absensi','Rekap keterlambatan dan KPI EOS, termasuk total menit telat dan Top 3.'],ABSEN_BUAT:['Buat Absensi','Susun absensi sebulan untuk Karyawan dan PKWT, lalu unduh sebagai Excel.'],REKAP_INSIDEN:['Rekap Insiden & Top 5','40 kategori, audit, dan tiket solved lebih dari 1 hari.'],ACCOUNTS:['Akun & Kredensial','Akses tim ITCC dan tools monitoring.']};
+var HERO={LKH:['Laporan Kerja Harian','Unggah file handover (HO), periksa hasilnya, lalu salin.'],GENERATOR:['Generator Otomatis','Tempel log alert, dapatkan laporan Email/Grup dan pesan WAG Warroom yang siap disalin.'],ALL:['Semua Template','Seluruh template laporan insiden ITCC dalam satu tempat.'],OPEN:['Template OPEN','Laporan awal setelah alert, dibuat di bawah 4 menit.'],ESCALATED:['Template ESCALATED','Eskalasi segera setelah laporan OPEN.'],RESOLVED:['Template RESOLVED','Laporan penutupan setelah layanan kembali normal, di bawah 13 menit.'],WARROOM:['Template WARROOM','Pesan WAG Warroom untuk Open, Escalated, dan Resolved.'],SLA_CALC:['Kalkulator SLA','Hitung Reporting ≤ 4 menit dan Response ≤ 13 menit untuk Event dan SIMFONI.'],KPI_VENDOR:['KPI SLA Vendor','Unggah CSV SIMFONI dan Event Management, lalu unduh laporan compliance bulanan.'],ABSENSI:['Rekap Absensi','Rekap keterlambatan dan KPI EOS, termasuk total menit telat dan Top 3.'],ABSEN_BUAT:['Buat Absensi','Susun absensi sebulan untuk Karyawan dan PKWT, lalu unduh sebagai Excel.'],REKAP_INSIDEN:['Rekap Insiden & Top 5','40 kategori, audit, dan tiket solved lebih dari 1 hari.'],ACCOUNTS:['Akun & Kredensial','Akses tim ITCC dan tools monitoring.']};
 function hero(){var el=document.getElementById('pageHero');if(!el||typeof currentTab==='undefined'||typeof DATA==='undefined')return;var t=HERO[currentTab]||['Portal ITCC',''],T=DATA.templates,n=function(s){return T.filter(function(x){return x.status===s}).length};
 el.innerHTML='<div class="hero-main"><div class="hero-ico"></div><div><div class="eyebrow">Portal ITCC</div><h2>'+t[0]+'</h2><p>'+t[1]+'</p></div></div><div class="hero-meta">'+[['Template',T.length,'var(--acc)'],['Open',n('OPEN'),'var(--bad)'],['Escalated',n('ESCALATED'),'var(--warn)'],['Resolved',n('RESOLVED'),'var(--ok)']].map(function(c){return '<span class="chip" style="--c:'+c[2]+'"><i></i><b>'+c[1]+'</b>'+c[0]+'</span>';}).join('')+'</div>';}
 var rt=window.renderTabs;if(typeof rt==='function'){window.renderTabs=function(){rt.apply(this,arguments);hero();};}
