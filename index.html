@@ -4373,13 +4373,122 @@ ${body}`, 'Subject & Isi laporan berhasil disalin!');
     function absInfo(){const el=document.getElementById('absInfo');if(!el)return;const n=Object.keys(absen.people).length,d=[...absen.dates].sort(),f=v=>v.split('-').reverse().join('/');
       el.innerHTML=(n?`✅ ${n} nama terbaca (${f(d[0])} s.d. ${f(d[d.length-1])}) <button class="btn" onclick="absReset()">Kosongkan</button>`:'Unggah Excel rekap, lalu buka Buat absensi.')+(absen.bad?` ⚠️ ${absen.bad} data dilewati karena tanggalnya tidak terbaca.`:'');}
     function absReset(){Object.keys(absStore).forEach(k=>{delete absStore[k];delete absOff[k];});Object.assign(absen,{people:{},dates:new Set(),src:'',nama:'',bad:0,rows:[]});renderAbsensiView();}
-    function absShow(t){absTab=t;[['rekap','absRekapPane'],['buat','absBuatPane']].forEach(([k,id])=>{document.getElementById(id).style.display=k===t?'':'none';document.getElementById('absTab_'+k).classList.toggle('btn-primary',k===t);});}
+    function absShow(t){absTab=t;[['rekap','absRekapPane'],['buat','absBuatPane'],['harian','absHarianPane']].forEach(([k,id])=>{document.getElementById(id).style.display=k===t?'':'none';document.getElementById('absTab_'+k).classList.toggle('btn-primary',k===t);});}
+    /* ===== ISI ABSENSI HARIAN (tersimpan di browser) ===== */
+    const HR_KEY='itcc_absen_harian',HR_SHIFT=['PAGI','SIANG','MALAM','REGULER','LIBUR','CUTI','SAKIT','IZIN'],HR_BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    let hrTgl='',hrList=[];
+    const hrLoad=()=>{try{return JSON.parse(localStorage.getItem(HR_KEY))||{};}catch(e){return{};}};
+    const hrStore=d=>{try{localStorage.setItem(HR_KEY,JSON.stringify(d));return true;}catch(e){showToast('Gagal menyimpan di browser');return false;}};
+    const hrEl=id=>document.getElementById('hr_'+id);
+    function hrRender(){
+      if(!hrTgl)hrTgl=_iso(new Date());
+      const all=Object.values(hrLoad()),e=escapeHtml;
+      hrList=all.filter(r=>r.d===hrTgl).sort((a,b)=>a.nama.localeCompare(b.nama));
+      const names=[...new Map([...HR_NAMA,...all.map(r=>r.nama),...Object.values(absen.people).map(p=>p.nama)].map(n=>[absKey(n),n])).values()];
+      const f=(l,x)=>`<label><strong>${l}</strong><br>${x}</label>`;
+      document.getElementById('absHarianPane').innerHTML=`<div class="panel-card"><div class="panel-body" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+          ${f('Tanggal',`<input type="date" class="input-ctrl" id="hr_tgl" value="${hrTgl}" onchange="if(this.value){hrTgl=this.value;hrRender()}">`)}
+          ${f('Nama',`<select class="select-ctrl" onchange="hrPilih(this.value)" id="hr_pilih"><option value="">— pilih nama —</option>${names.map(n=>`<option value="${e(n)}">${e(n)}</option>`).join('')}<option value="__manual">✏️ Ketik manual…</option></select> <input class="input-ctrl" id="hr_nama" placeholder="Ketik nama" style="display:none" onchange="hrPrefill()">`)}
+          ${f('Shift / Ket.',`<select class="select-ctrl" id="hr_shift">${HR_SHIFT.map(s=>`<option>${s}</option>`).join('')}</select>`)}
+          ${f('Jam datang','<input type="time" class="input-ctrl" id="hr_in">')}
+          ${f('Jam pulang','<input type="time" class="input-ctrl" id="hr_out">')}
+          <button class="btn btn-primary" onclick="hrSave()">💾 Simpan</button>
+        </div>
+        <div class="rekap-table-wrap"><table class="rekap-table"><thead><tr><th>Nama</th><th>Shift</th><th>Datang</th><th>Pulang</th><th>Aksi</th></tr></thead><tbody>${hrList.map((r,i)=>`<tr><td>${e(r.nama)}</td><td>${e(r.shift)}</td><td>${e(r.in||'-')}</td><td>${e(r.out||'-')}</td><td><button class="btn" onclick="hrEdit(${i})">Ubah</button> <button class="btn" onclick="hrDel(${i})">Hapus</button></td></tr>`).join('')||'<tr><td colspan="5">Belum ada isian pada tanggal ini.</td></tr>'}</tbody></table></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-primary" onclick="hrKeRekap()">📊 Tampilkan bulan ini di Rekap</button>
+          <button class="btn btn-excel" onclick="hrBackup()">📗 Download Excel bulanan</button>
+          <button class="btn" onclick="hrPulihkan()">♻️ Pulihkan dari file rekap yang diunggah</button>
+        </div></div></div>`;
+    }
+    function hrPrefill(){const r=hrLoad()[hrTgl+'|'+absKey(hrEl('nama').value)];if(!r)return;hrEl('shift').value=r.shift;hrEl('in').value=r.in;hrEl('out').value=r.out;}
+    function hrSave(){
+      const nama=hrEl('nama').value.trim().replace(/\s+/g,' '),shift=hrEl('shift').value,off=/LIBUR|CUTI|SAKIT|IZIN/.test(shift),masuk=off?'':hrEl('in').value,out=off?'':hrEl('out').value;
+      if(!nama)return showToast('Isi nama dulu');
+      if(!off&&!masuk)return showToast('Isi jam datang dulu');
+      const d=hrLoad();d[hrTgl+'|'+absKey(nama)]={d:hrTgl,nama,shift,in:masuk,out};
+      if(hrStore(d)){hrRender();showToast('Tersimpan: '+nama);}
+    }
+    function hrEdit(i){const n=hrList[i].nama,o=[...hrEl('pilih').options].find(o=>absKey(o.value)===absKey(n));hrEl('pilih').value=o?o.value:'__manual';hrEl('nama').style.display=o?'none':'';hrEl('nama').value=n;hrPrefill();}
+    function hrDel(i){const d=hrLoad();delete d[hrTgl+'|'+absKey(hrList[i].nama)];if(hrStore(d))hrRender();}
+    function hrAoa(list){
+      const out=[],minggu={};
+      list.forEach(r=>{const w=Math.ceil(+r.d.slice(8)/8);(minggu[w]=minggu[w]||[]).push(r);});
+      Object.keys(minggu).sort().forEach(w=>{
+        const rs=minggu[w],tgl=[...new Set(rs.map(r=>r.d))].sort(),nama=[...new Set(rs.map(r=>r.nama))].sort();
+        out.push(['Minggu ke-'+w],['Nama','Keterangan',...tgl.map(d=>+d.slice(8)+' '+HR_BLN[d.slice(5,7)-1]+' '+d.slice(0,4))]);
+        nama.forEach(n=>{const x=tgl.map(d=>rs.find(r=>r.d===d&&r.nama===n)||{});
+          out.push([n,'Shift',...x.map(r=>r.shift||'-')],['','Datang',...x.map(r=>r.in||'')],['','Pulang',...x.map(r=>r.out||'')]);});
+        out.push([]);
+      });
+      return out;
+    }
+    function hrBook(){
+      const bln=hrTgl.slice(0,7),list=Object.values(hrLoad()).filter(r=>r.d.startsWith(bln));
+      if(!list.length){showToast('Belum ada isian di bulan '+bln);return null;}
+      const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(hrAoa(list)),'Absensi');return wb;
+    }
+    const HR_NAMA=['Auli Stanza','Ade Jumanta','Agustinus Agung','Ahmad Baihaqi','Ausha Jaudanto','Eka Ari Prayoga','Hadi Angga','Jeremi Hesekiel','Lagsya Akrama','Marchelino Mangatur','Rinaldy Wiradiansyah','Samuel Sihombing','Sigit F','Syahreza','Fachrurozi','Fahmi Hidayat'];
+    function hrPilih(v){const i=hrEl('nama');i.style.display=v==='__manual'?'':'none';i.value=v==='__manual'?'':v;if(v==='__manual')i.focus();else hrPrefill();}
+    /* susunan & warna mengikuti file rekap: blok 1–8, 9–16, 17–24, 25–akhir bulan */
+    function hrWorkbook(list,bln){
+      const[y,m]=bln.split('-').map(Number),akhir=new Date(y,m,0).getDate(),isi={},nama=[...HR_NAMA],ada=new Set(nama.map(absKey));
+      list.forEach(r=>{const k=absKey(r.nama);isi[r.d+'|'+k]=r;if(!ada.has(k)){ada.add(k);nama.push(r.nama);}});
+      const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet(HR_BLN[m-1]+' '+String(y).slice(2),{properties:{defaultRowHeight:15.75}});
+      ws.columns=Array(10).fill({width:12.63});
+      const thin={style:'thin',color:{argb:'FF000000'}},bd={top:thin,left:thin,bottom:thin,right:thin};
+      const cell=(r,c,v,o={})=>{const x=ws.getCell(r,c);x.value=v;x.font={name:'Calibri',size:o.sz||9,bold:!!o.b,color:{argb:'FF'+(o.fc||'000000')}};
+        if(o.fill)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+o.fill}};if(!o.polos)x.border=bd;if(o.al)x.alignment=o.al;if(o.nf)x.numFmt=o.nf;return x;};
+      const WARNA={REGULER:'D9E1F2',PAGI:'E2EFDA',SIANG:'FFF2CC',MALAM:'EDE4F7',LIBUR:'F2F2F2',SAKIT:'FF9900',CUTI:'FF9900',IZIN:'FF9900'},MULAI={REGULER:480,PAGI:360,SIANG:840,MALAM:1320};
+      const menit=t=>{const[h,i]=t.split(':').map(Number);return h*60+i;},tengah={horizontal:'center'};
+      let n=1;
+      [[1,8],[9,16],[17,24],[25,akhir]].forEach(([a,b],w)=>{
+        const tgl=[];for(let d=a;d<=b;d++)tgl.push(d);
+        cell(n++,1,`ABSENSI MINGGU ${w+1}: ${a}–${b} ${ABS_BLN[m-1]} ${y}`,{sz:13,b:1,polos:1});
+        ['NAMA','Keterangan'].concat(tgl.map(d=>d+' '+HR_BLN[m-1]+' '+y)).forEach((v,c)=>{
+          const d=tgl[c-2],merah=d&&(new Date(y,m-1,d).getDay()%6===0||['1-1','1-5','1-6','17-8','25-12'].includes(d+'-'+m));
+          cell(n,c+1,v,{b:1,fc:'FFFFFF',fill:merah?'C00000':'1F4E78',al:{wrapText:true,horizontal:c?'center':undefined}});});
+        n++;
+        nama.forEach((p,i)=>{
+          ws.mergeCells(n,1,n+2,1);cell(n,1,p,{b:1,fc:'1F1F1F',fill:i%2?'F7F9FC':'FFFFFF',al:{wrapText:true}});
+          ['Shift','Jam Masuk','Jam Pulang'].forEach((k,j)=>cell(n+j,2,k,{sz:8,b:1,fc:'333333',fill:'FFFFFF'}));
+          tgl.forEach((d,c)=>{
+            const r=isi[bln+'-'+_p(d)+'|'+absKey(p)],s=r?r.shift:'–',fill=WARNA[s]||'FFFFFF',sz=/LIBUR|SAKIT|CUTI|IZIN/.test(s)?8:9;
+            cell(n,c+3,s,{b:1,sz,fill,al:tengah});
+            [r&&r.in,r&&r.out].forEach((t,j)=>{
+              const telat=j===0&&t&&MULAI[s]!==undefined&&(menit(t)-MULAI[s]+1440)%1440>0&&(menit(t)-MULAI[s]+1440)%1440<720;
+              cell(n+1+j,c+3,t?menit(t)/1440:'–',{sz,fill,al:tengah,nf:'HH:mm',b:telat,fc:telat?'C00000':'000000'});});
+          });
+          n+=3;
+        });
+      });
+      return wb;
+    }
+    async function hrBackup(){
+      if(typeof ExcelJS==='undefined')return showToast('Library ExcelJS belum termuat (cek koneksi internet)');
+      const bln=hrTgl.slice(0,7),list=Object.values(hrLoad()).filter(r=>r.d.startsWith(bln));
+      if(!list.length)return showToast('Belum ada isian di bulan '+bln);
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await hrWorkbook(list,bln).xlsx.writeBuffer()]));
+      a.download='Absensi_'+ABS_BLN[+bln.slice(5)-1]+'_'+bln.slice(0,4)+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    }
+    function hrKeRekap(){const wb=hrBook();if(!wb)return;absShow('rekap');document.querySelector('#absRekapPane iframe').contentWindow.postMessage({itccHarian:XLSX.write(wb,{type:'array',bookType:'xlsx'})},'*');}
+    function hrPulihkan(){
+      const d=hrLoad();let n=0;
+      const add=(r,shift,masuk,out)=>{const dt=absDate(r.tanggal);if(!dt)return;const k=_iso(dt)+'|'+absKey(r.nama);if(d[k])return;d[k]={d:_iso(dt),nama:r.nama,shift,in:masuk,out};n++;};
+      Object.keys(absStore).filter(k=>!/^Data_Contoh/.test(k)).forEach(k=>{
+        absStore[k].forEach(r=>add(r,({'Shift 1':'PAGI','Shift 2':'SIANG','Shift 3':'MALAM'})[r.jadwal]||'REGULER',r.jamDatang,r.jamPulang==='-'?'':r.jamPulang));
+        (absOff[k]||[]).forEach(o=>add(o,o.ket.toUpperCase(),'',''));});
+      if(!n)return showToast('Tidak ada data baru. Unggah file backup di tab Rekap absensi dulu.');
+      if(hrStore(d)){hrRender();showToast(n+' isian dipulihkan');}
+    }
+
     function renderAbsensiView(){
       if(!absensiUrl){const bin=atob(ABSENSI_B64),html=new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))),i=html.lastIndexOf('</body>');
-        const hook="<script>(function(){var p=processAndRender;processAndRender=function(){p.apply(this,arguments);if(rawRecords.length)parent.postMessage({itccRekap:rawRecords,off:rawRecords.off||[],file:currentFileName},'*');};})();<\/script>";
+        const hook="<script>(function(){var p=processAndRender;processAndRender=function(){p.apply(this,arguments);if(rawRecords.length)parent.postMessage({itccRekap:rawRecords,off:rawRecords.off||[],file:currentFileName},'*');};window.addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.itccHarian)handleFile(new File([e.data.itccHarian],'Absensi_Harian.xlsx'));});})();<\/script>";
         absensiUrl=URL.createObjectURL(new Blob([html.slice(0,i)+hook+html.slice(i)],{type:'text/html;charset=utf-8'}));}
-      document.getElementById('mainContent').innerHTML=`<div class="panel-card" style="display:flex;flex-wrap:wrap;gap:8px;padding:10px;align-items:center"><button class="btn" id="absTab_rekap" onclick="absShow('rekap')">1. Rekap absensi</button><button class="btn" id="absTab_buat" onclick="absShow('buat')">2. Buat absensi</button><span id="absInfo"></span></div><div id="absRekapPane" class="panel-card"><iframe title="Rekap Absensi & KPI EOS" src="${absensiUrl}" style="width:100%;height:80vh;border:0;border-radius:12px;background:#fff"></iframe></div><div id="absBuatPane"></div>`;
-      if(!absen.rows.length)absenGen();else renderAbsenView();absShow(absTab);absInfo();
+      document.getElementById('mainContent').innerHTML=`<div class="panel-card" style="display:flex;flex-wrap:wrap;gap:8px;padding:10px;align-items:center"><button class="btn" id="absTab_rekap" onclick="absShow('rekap')">1. Rekap absensi</button><button class="btn" id="absTab_buat" onclick="absShow('buat')">2. Buat absensi</button><button class="btn" id="absTab_harian" onclick="absShow('harian')">3. Isi harian</button><span id="absInfo"></span></div><div id="absRekapPane" class="panel-card"><iframe title="Rekap Absensi & KPI EOS" src="${absensiUrl}" style="width:100%;height:80vh;border:0;border-radius:12px;background:#fff"></iframe></div><div id="absBuatPane"></div><div id="absHarianPane"></div>`;
+      if(!absen.rows.length)absenGen();else renderAbsenView();hrRender();absShow(absTab);absInfo();
     }
 
     /* ===== BUAT ABSENSI BULANAN (Karyawan & PKWT) → Excel ===== */
